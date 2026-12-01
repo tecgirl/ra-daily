@@ -1,0 +1,9 @@
+Fonts bundled with RA.d Daily (subset to Latin, converted to WOFF2).
+All are licensed under the SIL Open Font License, Version 1.1 — https://openfontlicense.org
+
+- Chivo Mono — Copyright The Chivo Mono Project Authors
+- Courier Prime — Copyright Quote-Unquote Apps
+- Martian Mono — Copyright The Martian Mono Project Authors
+- DM Mono — Copyright The DM Mono Project Authors (Colophon Foundry)
+
+vendor/Sortable.min.js — SortableJS 1.15.2, MIT License.

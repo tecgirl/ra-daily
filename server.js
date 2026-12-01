@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* RA.d Daily v1.7.4 — self-hosted server (based on Daily Checklist v2.4.5). Zero dependencies (Node 18+).
+/* RA.d Daily v1.7.6 — self-hosted server (based on Daily Checklist v2.4.5). Zero dependencies (Node 18+).
  *   node server.js                         start the server
  *   node server.js reset-password <name> <new-password>
  */
@@ -174,17 +174,20 @@ function body(req) {
     req.on('error', reject);
   });
 }
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.woff': 'font/woff', '.txt': 'text/plain; charset=utf-8' };
 function serveStatic(req, res) {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (p === '/') p = '/index.html';
   const file = path.normalize(path.join(PUB, p));
   if (!file.startsWith(PUB)) { res.writeHead(403); return res.end(); }
   fs.readFile(file, (err, data) => {
-    if (err) { // SPA fallback
+    if (err) {
+      const ext = path.extname(p);
+      if (ext && ext !== '.html') { res.writeHead(404, { 'Content-Type': 'text/plain' }); return res.end('Not found'); }   // a missing asset is a 404, not the app page
+      // SPA fallback
       return fs.readFile(path.join(PUB, 'index.html'), (e2, d2) => { if (e2) { res.writeHead(404); return res.end('Not found'); } res.writeHead(200, { 'Content-Type': MIME['.html'] }); res.end(d2); });
     }
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': path.extname(file) === '.html' ? 'no-cache' : 'public, max-age=3600' });
+    res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': path.extname(file) === '.html' ? 'no-cache' : /\.(woff2?)$/.test(file) ? 'public, max-age=604800' : 'public, max-age=3600', ...(/\.(woff2?)$/.test(file) ? {'Access-Control-Allow-Origin': '*'} : {}) });
     res.end(data);
   });
 }
@@ -316,4 +319,4 @@ const server = http.createServer(async (req, res) => {
 backup(); setInterval(backup, 6 * 3600e3);
 const shutdown = () => { try { if (dbTimer) flushDb(); } catch { } process.exit(0); };
 process.on('SIGINT', shutdown); process.on('SIGTERM', shutdown);
-server.listen(PORT, HOST, () => console.log(`RA.d Daily v1.7.4 running on http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}  (data: ${DATA})`));
+server.listen(PORT, HOST, () => console.log(`RA.d Daily v1.7.6 running on http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}  (data: ${DATA})`));

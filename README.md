@@ -1,4 +1,4 @@
-# RA.d Daily v1.7.4 (self-hosted)
+# RA.d Daily v1.7.6 (self-hosted)
 
 A personal daily checklist with colour-coded sections, priorities (High / Med / Low), drag-to-rank, vacation mode and a History tab. It's styled after the darker 90s Ray Gun spreads, like newsprint on black: hairline rules, newspaper-style columns, and contrast that comes from type size and weight rather than boxes and shadows. Sections are told apart by tone and print texture (ink, newsprint, grey, charcoal, halftone, hatch, outline), with faded rust as the only colour. It's set entirely in monospace fonts, with a light Day version and a dark Night version.
 
@@ -6,7 +6,7 @@ It's based on Daily Checklist v2.4.5 and works the same way: one small Node.js s
 
 ## One-offs and quick add
 
-- **Quick add:** tap **+ Add** at the right end of the tabs to open it (it closes with the same tab, the ×, or Escape). Type and press Enter; it stays open so you can add several. Into a **To-do** section, or with a **due date**, it adds a one-off. Into a **daily** section without a date, it adds a normal daily task on that section's days. A line under the form tells you which it will be. Pick the section and an optional due date beside it. If you don't have a To-do section yet, choose *+ New To-do section* and one is made for you.
+- **Quick add:** tap **+ Add** at the right end of the tabs to open it (it closes with the same tab, the ×, or Escape). Type and press Enter; it stays open so you can add several. Pick the **Section** and the **Type**: *Daily* (on the section's days), *One-off* (stays until checked; can have a due date) or *Optional* (a bonus that shows every day). Type defaults to One-off for To-do sections and Daily for others; picking a due date switches it to One-off. A line under the form says exactly what will be added. Pick the section and an optional due date beside it. If you don't have a To-do section yet, choose *+ New To-do section* and one is made for you.
 - **One-off tasks** have no days. They stay on the list until you check them, then they're done for good (struck through for the rest of that day, then moved to **Checklist → Done**, where you can Restore or Delete them).
 - **Due dates:** cards show *Due Fri*, *Due today* or *Overdue*, and anything due today or overdue moves to the top of its section.
 - **Sections** have a **List type** (Admin → Sections): *Daily checklist* or *To-do list*. New tasks added to a To-do list section are one-offs. You can also make any single task a one-off with the Type menu in Admin → Tasks.
@@ -78,4 +78,5 @@ To start over, stop the server and delete `db.json`. It re-seeds the starter sec
 - **Title and subtitle:** Admin → Settings → Masthead. Title words alternate a heavy headline face (Chivo Mono) and a typewriter italic (Courier Prime), in exactly the case you type. Apostrophes and full stops print in rust. Because both faces are monospace (no built-in kerning), the masthead tightens narrow letters like i, l, t, r and punctuation by their measured extra side-space so words read evenly.
 - **Day / Night:** the button in the header cycles **Auto → Day → Night**. Day is a light newsprint page with dark ink (warm grey, not bright white); Night is near-black with everything a step dimmer. Auto switches to Day at 7am and to Night at 7pm on the device's own clock. Each device remembers its own choice.
 - **Icons:** `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-512.png`. Replace them at the same names to rebrand. The home-screen name (“Robin’s Daily”) is in `public/site.webmanifest` and the `apple-mobile-web-app-title` line of `public/index.html`.
-- Fonts (Chivo Mono, Courier Prime, Martian Mono and DM Mono) load from Google Fonts, and drag-to-rank loads from cdnjs. Without internet access, the page falls back to system monospace fonts and drag-to-rank is turned off.
+- **Fonts and the drag library are bundled** (`public/fonts/`, `public/vendor/`). The app makes no outside requests, so Safari privacy settings, content blockers, Private Relay or Brave Shields can't strip the typography, and it works offline. Font licences are in `public/fonts/LICENSE.txt`.
+- If a browser blocks scripts for the site (e.g. Brave Shields → *Block scripts*), the page shows a message explaining how to allow them.

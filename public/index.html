@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- RA.d Daily v1.7.4 (based on Daily Checklist v2.4.5) -->
+<!-- RA.d Daily v1.7.6 (based on Daily Checklist v2.4.5) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -19,11 +19,22 @@ window.RD_THEME();
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Robin’s Daily">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@900&family=Courier+Prime:ital@1&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<!-- fonts and the drag library ship with the app, so no browser privacy setting or content blocker can strip them -->
+<link rel="preload" href="/fonts/chivo-mono-900.woff2?v=1.7.6" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/courier-prime-italic.woff2?v=1.7.6" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/martian-mono-var.woff2?v=1.7.6" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-mono-regular.woff2?v=1.7.6" as="font" type="font/woff2" crossorigin>
+<script src="/vendor/Sortable.min.js?v=1.7.6"></script>
 <style>
-/* ===== RA.d Daily v1.7.4 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
+@font-face{font-family:'Chivo Mono';src:url('/fonts/chivo-mono-900.woff2?v=1.7.6') format('woff2');font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:'Courier Prime';src:url('/fonts/courier-prime-italic.woff2?v=1.7.6') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Martian Mono';src:url('/fonts/martian-mono-var.woff2?v=1.7.6') format('woff2-variations'),url('/fonts/martian-mono-var.woff2?v=1.7.6') format('woff2');font-weight:100 800;font-stretch:75% 112.5%;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-light.woff2?v=1.7.6') format('woff2');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-lightitalic.woff2?v=1.7.6') format('woff2');font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-regular.woff2?v=1.7.6') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-italic.woff2?v=1.7.6') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-medium.woff2?v=1.7.6') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+/* ===== RA.d Daily v1.7.6 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
 :root{
   color-scheme:dark;
   --f:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;            /* body + italics */
@@ -387,7 +398,7 @@ input[type=checkbox]{accent-color:var(--ink);width:15px;height:15px}
       <span class="sys"><i id="dot" class="off"></i><span id="sysline">Connecting…</span></span>
     </div>
     <div class="brand">
-      <h1 id="title">RA.d Daily</h1>
+      <h1 id="title"></h1>
       <div class="mast-bot">
         <div class="sub" id="subtitle"></div>
         <div class="topr" id="topr"></div>
@@ -395,6 +406,7 @@ input[type=checkbox]{accent-color:var(--ink);width:15px;height:15px}
     </div>
     <div class="mast-v" id="vdate" aria-hidden="true"></div>
   </header>
+  <noscript><div class="banner err"><b>Scripts are blocked for this site,</b> so the checklist can’t load. In Brave, tap the lion icon (Shields) and turn off <i>Block scripts</i> for tecgirl.org. In other browsers, allow JavaScript for this site.</div></noscript>
   <div id="banners"></div>
   <section class="hud" id="hud"></section>
   <nav class="tabs" id="tabs"></nav>
@@ -533,8 +545,8 @@ window.claude = {use: async name => {
 <script>
 (() => {
 'use strict';
-/* RA.d Daily — v1.7.4 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
-const VERSION = '1.7.4';
+/* RA.d Daily — v1.7.6 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
+const VERSION = '1.7.6';
 
 /* ---------- constants ---------- */
 const COLORS = ['ink','news','grey','char','halftone','hatch','outline','rust'];   /* tones & print textures; values live in the CSS (--c-*, --on-*, --b-*) */
@@ -1039,7 +1051,7 @@ function renderTabs(){
   const tabs = [['ops','Checklist'],['hist','History']];
   if (isAdmin()) tabs.push(['admin','Admin']);
   $('#tabs').innerHTML = tabs.map(([k,l]) => `<button class="tab ${view===k?'on':''}" data-act="tab" data-v="${k}">${l}</button>`).join('')
-    + (canWrite() ? `<button class="tab tab-add ${qaOpen && view==='ops'?'open':''}" data-act="qa-toggle" aria-expanded="${qaOpen && view==='ops'}" aria-controls="quick" title="${qaOpen && view==='ops' ? 'Close quick add' : 'Quick add a to-do'}"><i>+</i> ${qaOpen && view==='ops' ? 'Close' : 'Add'}</button>` : '');
+    + (canWrite() ? `<button class="tab tab-add ${qaOpen && view==='ops'?'open':''}" data-act="qa-toggle" aria-expanded="${qaOpen && view==='ops'}" aria-controls="quick" title="${qaOpen && view==='ops' ? 'Close quick add' : 'Quick add a task'}"><i>+</i> ${qaOpen && view==='ops' ? 'Close' : 'Add'}</button>` : '');
 }
 function cardHTML(t, T){
   const one = isOneoff(t);
@@ -1085,36 +1097,49 @@ function renderQuick(){
   q.hidden = !on; if (!on) return;
   if (!q.firstChild) {
     q.innerHTML = `<form class="qa" id="qa-f" autocomplete="off">
-      <label class="qa-t"><span class="sr" style="position:absolute;left:-9999px">Quick add a to-do</span><input type="text" id="qa-t" maxlength="200" placeholder="+ Quick add a to-do…" enterkeyhint="done"></label>
+      <label class="qa-t"><span class="sr" style="position:absolute;left:-9999px">Quick add a task</span><input type="text" id="qa-t" maxlength="200" placeholder="+ Quick add a task…" enterkeyhint="done"></label>
       <label class="fld"><span>Section</span><select id="qa-c"></select></label>
-      <label class="fld"><span>Due (optional)</span><input type="date" id="qa-d"></label>
+      <label class="fld"><span>Type</span><select id="qa-k"><option value="required">Daily</option><option value="oneoff">One-off</option><option value="voluntary">Optional</option></select></label>
+      <label class="fld" id="qa-dw"><span>Due (one-offs)</span><input type="date" id="qa-d"></label>
       <button class="btn sm" type="submit">Add</button>
       <button class="qa-x" type="button" data-act="qa-toggle" aria-label="Close quick add" title="Close">×</button>
       <div class="qa-hint" id="qa-h" aria-live="polite"></div></form>`;
-    $('#qa-c').addEventListener('change', qaHint); $('#qa-d').addEventListener('input', qaHint); $('#qa-d').addEventListener('change', qaHint);
+    $('#qa-c').addEventListener('change', () => { qaDefaultType(); qaHint(); });
+    $('#qa-k').addEventListener('change', () => { if ($('#qa-k').value !== 'oneoff') $('#qa-d').value = ''; qaHint(); });
+    const onDue = () => { if ($('#qa-d').value) $('#qa-k').value = 'oneoff'; qaHint(); };
+    $('#qa-d').addEventListener('input', onDue); $('#qa-d').addEventListener('change', onDue);
   }
   const sel = $('#qa-c');
   if (document.activeElement !== sel) {
     const cs = allCats(), todo = cs.filter(todoSection);
     let last = ''; try { last = localStorage.getItem('rd_qa_cat') || ''; } catch(_) {}
     const cur = cs.some(c => c.id === last) ? last : (todo[0]?.id || QA_NEW);
-    const opts = cs.map(c => `<option value="${esc(c.id)}">${esc(c.name)}${todoSection(c) ? '' : ' (daily)'}</option>`).join('') + (todo.length ? '' : `<option value="${QA_NEW}">+ New To-do section</option>`);
-    if (sel.dataset.sig !== opts + cur) { sel.innerHTML = opts; sel.value = cur; sel.dataset.sig = opts + cur; }
+    const opts = cs.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('') + (todo.length ? '' : `<option value="${QA_NEW}">+ New To-do section</option>`);
+    if (sel.dataset.sig !== opts + cur) { const first = !sel.dataset.sig; sel.innerHTML = opts; sel.value = cur; sel.dataset.sig = opts + cur; if (first) qaDefaultType(); }
   }
   qaHint();
 }
+/* the Type menu follows the section (To-do sections → One-off, others → Daily) until you change it */
+function qaDefaultType(){
+  const k = $('#qa-k'); if (!k) return;
+  const c = allCats().find(x => x.id === $('#qa-c')?.value);
+  k.value = !c || todoSection(c) ? 'oneoff' : 'required';
+  if (k.value !== 'oneoff') $('#qa-d').value = '';
+}
 function qaHint(){
   const h = $('#qa-h'); if (!h) return;
-  const v = $('#qa-c')?.value, c = allCats().find(x => x.id === v), due = $('#qa-d')?.value;
-  h.textContent = !c ? 'Adds a one-off to a new To-do section.'
-    : todoSection(c) ? `Adds a one-off to ${c.name}: it stays until you check it.`
-    : due ? `Adds a one-off to ${c.name} (it has a due date), so it won’t repeat.`
-    : `Adds a daily task to ${c.name}, on the section’s days. Give it a due date to make it a one-off instead.`;
+  const v = $('#qa-c')?.value, c = allCats().find(x => x.id === v), kind = $('#qa-k')?.value, due = $('#qa-d')?.value;
+  const where = c ? c.name : 'a new To-do section';
+  const w = $('#qa-dw'); if (w) w.style.opacity = kind === 'oneoff' ? '' : '.45';
+  h.textContent = kind === 'oneoff' ? `Adds a one-off to ${where}${due ? ', due ' + fmtDay(due) : ''}: it stays until you check it, and won’t repeat.`
+    : kind === 'voluntary' ? `Adds an optional task to ${where}: it shows every day as a bonus and doesn’t count toward the daily total.`
+    : `Adds a daily task to ${where}, on the section’s days.`;
 }
 function quickAdd(){
   if (!canWrite()) return;
   const inp = $('#qa-t'), title = inp.value.trim(); if (!title) { inp.focus(); return; }
-  const T = today(); let cat = $('#qa-c').value; const due = $('#qa-d').value || '';
+  const T = today(); let cat = $('#qa-c').value; const kind = $('#qa-k').value || 'required';
+  const due = kind === 'oneoff' ? ($('#qa-d').value || '') : '';
   if (cat === QA_NEW || !allCats().some(c => c.id === cat)) {
     cat = 'todo' + uid().slice(0, 4);
     const cs = cats(); cs.unshift({id:cat, name:'To-do', color:'char', days:[0,1,2,3,4,5,6], vacPause:false, listType:'todo'});
@@ -1123,15 +1148,14 @@ function quickAdd(){
   }
   try { localStorage.setItem('rd_qa_cat', cat); } catch(_) {}
   const tid = uid(), c = allCats().find(x => x.id === cat);
-  // a To-do section, or a due date, makes a one-off; otherwise it joins the section's daily list on the section's days
-  const one = !c || todoSection(c) || !!due;
+  const one = kind === 'oneoff';
   const task = one
     ? {title, cat, days:[], kind:'oneoff', verify:false, color:null, note:'', prio:'med', due, done:null, created:T, archived:null}
-    : {title, cat, days:(c.days && c.days.length ? c.days : [0,1,2,3,4,5,6]), kind:'required', verify:false, color:null, note:'', prio:'med', created:T, archived:null};
+    : {title, cat, days:(c?.days && c.days.length ? c.days : [0,1,2,3,4,5,6]), kind, verify:false, color:null, note:'', prio:'med', created:T, archived:null};
   localTask(tid, task); W('tasks/' + tid, r => r.set(task));
   const ids = tasksIn(cat).map(t => t.id).filter(x => x !== tid);
   saveBoard({order: {...(S.board?.order || {}), [cat]: one ? [tid, ...ids] : [...ids, tid]}});
-  if (!one) toast(`Added to ${c.name} as a daily task.`, 'ok');
+  if (!one) toast(`Added to ${c?.name || 'To-do'} as ${kind === 'voluntary' ? 'an optional' : 'a daily'} task.`, 'ok');
   inp.value = ''; $('#qa-d').value = ''; qaHint(); inp.focus();
   schedule();
 }
