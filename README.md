@@ -1,4 +1,4 @@
-# RA.d Daily v1.7.1 (self-hosted)
+# RA.d Daily v1.7.2 (self-hosted)
 
 A personal daily checklist with colour-coded sections, priorities (High / Med / Low), drag-to-rank, vacation mode and a History tab. It's styled after the darker 90s Ray Gun spreads, like newsprint on black: hairline rules, newspaper-style columns, and contrast that comes from type size and weight rather than boxes and shadows. Sections are told apart by tone and print texture (ink, newsprint, grey, charcoal, halftone, hatch, outline), with faded rust as the only colour. It's set entirely in monospace fonts, with a light Day version and a dark Night version.
 
@@ -20,7 +20,7 @@ Turn on **Timer** for a task under **Admin → Tasks** (it's under Type). That t
 - On **Stop** you choose: **Log time** (you can edit the minutes first, and tick *Check it off for today*), **Keep timing**, or **Discard**.
 - **+ Time** to log minutes by hand, for today or an earlier day.
 
-Logged time shows on the card (today's total), in **History → Day by day** (each entry, with Delete), and in **History → Trends** (total, by task, by section, per week).
+Logged time shows in the Today block ("Logged today" with each task's minutes), on the card (today's total), in **History → Day by day** (each entry, with Delete), and in **History → Trends** (total, by task, by section, per week). Deleting a task stops its timer and drops its time from the Today block; its past entries stay in History, marked (deleted), until you delete them.
 
 ## Who can do what
 

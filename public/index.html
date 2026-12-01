@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- RA.d Daily v1.7.1 (based on Daily Checklist v2.4.5) -->
+<!-- RA.d Daily v1.7.2 (based on Daily Checklist v2.4.5) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -23,7 +23,7 @@ window.RD_THEME();
 <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@900&family=Courier+Prime:ital@1&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <style>
-/* ===== RA.d Daily v1.7.1 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
+/* ===== RA.d Daily v1.7.2 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
 :root{
   color-scheme:dark;
   --f:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;            /* body + italics */
@@ -248,6 +248,13 @@ button.tmr:hover{border-color:var(--ink);color:var(--ink)}
 .hud-run>div{display:flex;align-items:center;gap:10px;min-width:0}
 .hud-run .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .hud-run .tclock{font-size:16px}
+.hud-run>.hud-log{display:flex;flex-direction:column;align-items:stretch;gap:3px}
+.hl-h{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:2px}
+.hl-h b{color:var(--ink);font-weight:500;letter-spacing:.06em;text-transform:none}
+.hl-r{display:flex;align-items:baseline;gap:12px;min-width:0;max-width:440px}
+.hl-r .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.hl-m{font-family:var(--fm);font-weight:300;font-stretch:75%;font-size:15px;flex:none}
+.hl-more{font-size:11px;color:var(--dim)}
 .tb-er{color:var(--ink);border-left:3px solid var(--rust);padding-left:8px;font-size:12px;margin-bottom:12px}
 .tb-er:empty{display:none}
 #modal input[type=number]{font-family:var(--fm);font-weight:300;font-stretch:75%;font-size:22px;padding:4px 8px}
@@ -527,8 +534,8 @@ window.claude = {use: async name => {
 <script>
 (() => {
 'use strict';
-/* RA.d Daily — v1.7.1 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
-const VERSION = '1.7.1';
+/* RA.d Daily — v1.7.2 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
+const VERSION = '1.7.2';
 
 /* ---------- constants ---------- */
 const COLORS = ['ink','news','grey','char','halftone','hatch','outline','rust'];   /* tones & print textures; values live in the CSS (--c-*, --on-*, --b-*) */
@@ -1000,12 +1007,20 @@ function todoLine(){
   const {open, dueT, od} = openTodos(); if (!open) return '';
   return `<div class="todo"><b>${open}</b> open to-do${open === 1 ? '' : 's'}${dueT ? ` · <b>${dueT}</b> due today` : ''}${od ? ` · <b class="od">${od}</b> overdue` : ''}</div>`;
 }
+const liveTask = id => { const t = S.tasks[id]; return !!t && !t.archived; };
+/* today's logged time per task, leaving out tasks that have since been deleted */
+function loggedToday(){
+  const by = {};
+  for (const e of Object.values(S.tlog[today()]?.entries || {})) if (liveTask(e.task)) by[e.task] = (by[e.task] || 0) + (+e.min || 0);
+  return Object.entries(by).sort((a, b) => b[1] - a[1]);
+}
 function hudRunning(){
-  const runs = Object.entries(running()).filter(([id]) => S.tasks[id]).sort((a, b) => a[1].start - b[1].start);
-  const tot = timeOn(today());
+  const runs = Object.entries(running()).filter(([id]) => liveTask(id)).sort((a, b) => a[1].start - b[1].start);
+  const logged = loggedToday(), tot = logged.reduce((s, [, m]) => s + m, 0);
   if (!runs.length && !tot) return '';
+  const shown = logged.slice(0, 3), more = logged.length - shown.length;
   return `<div class="hud-run">${runs.map(([id, r]) => `<div><i></i><span class="tclock" data-start="${r.start}">${fmtClock(Date.now() - r.start)}</span><span class="nm">${esc(S.tasks[id].title)}</span>${canWrite() ? `<button class="tmr" data-act="tstop" data-id="${esc(id)}">Stop</button>` : ''}</div>`).join('')}
-    ${tot ? `<div class="dim">${fmtMin(tot)} logged today</div>` : ''}</div>`;
+    ${tot ? `<div class="hud-log"><div class="hl-h">Logged today · <b>${fmtMin(tot)}</b></div>${shown.map(([id, m]) => `<div class="hl-r"><span class="nm">${esc(S.tasks[id].title || 'Task')}</span><span class="hl-m">${fmtMin(m)}</span></div>`).join('')}${more ? `<div class="hl-more">+${more} more · see History</div>` : ''}</div>` : ''}</div>`;
 }
 function renderTabs(){
   const tabs = [['ops','Checklist'],['hist','History']];
@@ -1262,7 +1277,7 @@ function renderHistory(){
     if (logs.length) h += `<div class="sub-t">Time</div><div class="rows">` + logs.map(([eid, e]) => {
       const t = S.tasks[e.task]; const c = allCats().find(x => x.id === (t?.cat || e.cat));
       const when = e.how === 'timer' && e.start ? `${fmtWhen(e.start)}–${fmtWhen(e.end)}` : 'Added by hand';
-      return `<div class="row" style="--k:${col(t?.color || c?.color)}"><span class="when">${esc(when)}</span><span class="grow">${esc(t?.title || e.title || 'Task')}</span><span class="tm">${fmtMin(e.min)}</span>${canWrite() ? `<button class="btn ghost r xs" data-act="tlogdel" data-d="${esc(d)}" data-id="${esc(eid)}" aria-label="Delete this time entry">Delete</button>` : ''}</div>`;
+      return `<div class="row" style="--k:${col(t?.color || c?.color)}"><span class="when">${esc(when)}</span><span class="grow">${esc(t?.title || e.title || 'Task')}${liveTask(e.task) ? '' : ' <span class="dim">(deleted)</span>'}</span><span class="tm">${fmtMin(e.min)}</span>${canWrite() ? `<button class="btn ghost r xs" data-act="tlogdel" data-d="${esc(d)}" data-id="${esc(eid)}" aria-label="Delete this time entry">Delete</button>` : ''}</div>`;
     }).join('') + '</div>';
   }
   $('#view').innerHTML = `<div class="bar">${histToggle()}<span class="dim mono-lbl">Last two weeks</span></div>` + (h || `<div class="boot">Nothing checked off or logged yet.</div>`);
@@ -1414,7 +1429,9 @@ document.addEventListener('click', async e => {
     }
     case 'deltask': {
       if (!await confirmBox({title:'Delete task', body:`Delete “${esc(S.tasks[id]?.title)}”? History is kept.`, ok:'Delete', danger:true})) return;
-      W('tasks/' + id, r => r.update({archived:T})); return;
+      W('tasks/' + id, r => r.update({archived:T}));
+      if (running()[id]) editTimers(run => { delete run[id]; });
+      return;
     }
     case 'tday': {
       const base = (pendingOf('tasks/' + id, 'days') ?? S.tasks[id]?.days ?? []).slice();
