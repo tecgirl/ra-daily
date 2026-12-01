@@ -1,8 +1,16 @@
-# RA.d Daily v1.5.1 (self-hosted)
+# RA.d Daily v1.6.1 (self-hosted)
 
 A personal daily checklist with colour-coded sections, priorities (High / Med / Low), drag-to-rank, vacation mode and a History tab. It's styled after the darker 90s Ray Gun spreads, like newsprint on black: hairline rules, newspaper-style columns, and contrast that comes from type size and weight rather than boxes and shadows. Sections are told apart by tone and print texture (ink, newsprint, grey, charcoal, halftone, hatch, outline), with faded rust as the only colour. It's set entirely in monospace fonts and is always dark, with a Day and a Night version.
 
 It's based on Daily Checklist v2.4.5 and works the same way: one small Node.js server, **no dependencies**, data stored as JSON files.
+
+## One-offs and quick add
+
+- **Quick add** sits above the board on the Checklist. Type a to-do and press Enter. Pick the section and an optional due date beside it. If you don't have a To-do section yet, choose *+ New To-do section* and one is made for you.
+- **One-off tasks** have no days. They stay on the list until you check them, then they're done for good (struck through for the rest of that day, then moved to **Checklist → Done**, where you can Restore or Delete them).
+- **Due dates:** cards show *Due Fri*, *Due today* or *Overdue*, and anything due today or overdue moves to the top of its section.
+- **Sections** have a **List type** (Admin → Sections): *Daily checklist* or *To-do list*. New tasks added to a To-do list section are one-offs. You can also make any single task a one-off with the Type menu in Admin → Tasks.
+- One-offs don't change the daily "x of y done" count. The Today block shows them separately, e.g. "4 open to-dos · 1 due today".
 
 ## Task timers
 
@@ -67,7 +75,7 @@ To start over, stop the server and delete `db.json`. It re-seeds the starter sec
 
 ## Changing the look
 
-- **Title and subtitle:** Admin → Settings → Masthead. Title words alternate heavy/wide and hairline/condensed, and any full stop prints in rust.
+- **Title and subtitle:** Admin → Settings → Masthead. Title words alternate a heavy headline face (Chivo Mono) and a typewriter italic (Courier Prime), in exactly the case you type. Apostrophes and full stops print in rust.
 - **Day / Night:** the button in the header cycles **Auto → Day → Night**. Both stay dark: Day is a warm charcoal, and Night is near-black with everything a step dimmer. Auto switches at 7am and 7pm on the device's own clock. Each device remembers its own choice.
 - **Icons:** `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-512.png`. Replace them at the same names to rebrand. The home-screen name is in `public/site.webmanifest`.
-- Fonts (Martian Mono and DM Mono) load from Google Fonts, and drag-to-rank loads from cdnjs. Without internet access, the page falls back to system monospace fonts and drag-to-rank is turned off.
+- Fonts (Chivo Mono, Courier Prime, Martian Mono and DM Mono) load from Google Fonts, and drag-to-rank loads from cdnjs. Without internet access, the page falls back to system monospace fonts and drag-to-rank is turned off.

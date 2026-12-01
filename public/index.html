@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- RA.d Daily v1.5.1 (based on Daily Checklist v2.4.5) -->
+<!-- RA.d Daily v1.6.1 (based on Daily Checklist v2.4.5) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -20,10 +20,10 @@ window.RD_THEME();
 <link rel="manifest" href="/site.webmanifest">
 <meta name="apple-mobile-web-app-title" content="RA.d Daily">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,100..800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@900&family=Courier+Prime:ital@1&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <style>
-/* ===== RA.d Daily v1.5.1 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
+/* ===== RA.d Daily v1.6.1 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
 :root{
   color-scheme:dark;
   --f:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;            /* body + italics */
@@ -85,12 +85,13 @@ a{color:var(--t-blue)}
 .sys{display:inline-flex;gap:7px;align-items:center;min-width:0}
 .sys i{width:6px;height:6px;background:var(--ink);display:inline-block;border-radius:50%}
 .sys i.off{background:var(--rust)}
-.brand h1{margin:0;font-family:var(--fr);font-weight:800;font-stretch:112.5%;font-size:clamp(54px,12vw,172px);line-height:.8;letter-spacing:-.055em;color:var(--ink);overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.3em}
+.brand h1{margin:0;font-family:'Chivo Mono','Martian Mono',ui-monospace,monospace;font-weight:900;font-size:clamp(54px,11.5vw,160px);line-height:.86;letter-spacing:0;color:var(--ink);overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.3em;text-transform:none}
 .brand h1 .w{display:inline-block}
-/* odd words: same family, opposite extreme — hairline, condensed, spaced caps */
-.brand h1 .w1,.brand h1 .w3{font-family:var(--fm);font-weight:100;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase;font-size:1.02em}
-.brand h1 .w2{color:var(--dim)}
-.brand h1 .dot{color:var(--rust)}
+/* a printed head and a typed byline: odd words in a light typewriter italic */
+.brand h1 .w1,.brand h1 .w3{font-family:'Courier Prime',ui-monospace,monospace;font-weight:400;font-style:italic;letter-spacing:-.04em;font-size:1.1em}
+.brand h1 .dot,.brand h1 .ap{color:var(--rust)}
+.brand h1 .w0 .ap,.brand h1 .w2 .ap{margin:0 -.17em 0 -.13em}    /* a monospace apostrophe gets a full cell; tuck it in */
+.brand h1 .w1 .ap,.brand h1 .w3 .ap{margin:0 -.2em 0 -.16em}
 .mast-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .brand .sub{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;line-height:1.3;color:var(--dim);max-width:46ch}
 .mast-v{position:absolute;right:0;top:40px;writing-mode:vertical-rl;font-family:var(--fm);font-weight:200;font-stretch:75%;font-size:12px;letter-spacing:.16em;white-space:nowrap;color:var(--dim)}
@@ -194,6 +195,30 @@ button.prio:hover{border-color:var(--ink);color:var(--ink)}
 .prio.high{border-color:var(--rust);color:var(--ink)}
 .prio.low{color:var(--dim2)}
 .card.pr-high:not(.st-done):not(.st-approved) .ttl{font-weight:500}
+
+/* quick add + one-offs */
+#quick{margin:-6px 0 24px}
+.qa{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.qa .qa-t{flex:1 1 260px;min-width:0}
+#qa-t{font-size:15px;border:0;border-bottom:1px solid var(--dim2);padding:9px 2px 8px;background:transparent}
+#qa-t:focus{border-bottom-color:var(--ink);box-shadow:none}
+.qa .fld{gap:4px}
+.qa select,.qa input[type=date]{width:auto}
+.qa select{max-width:190px}
+.qa .btn{align-self:flex-end;padding:9px 16px}
+.pill.due{border:1px solid var(--line);padding:0 6px}
+.pill.due.today{border-color:var(--ink);color:var(--ink)}
+.pill.due.od{border-color:var(--rust);color:var(--ink)}
+.stat .todo{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:10px}
+.stat .todo b{color:var(--ink);font-weight:500}
+.stat .todo .od{border-bottom:1px solid var(--rust)}
+.row .acts2{display:flex;gap:6px}
+@media (max-width:560px){
+  .qa .qa-t{flex-basis:100%}
+  .qa .fld{flex:1 1 40%}
+  .qa select,.qa input[type=date]{width:100%;max-width:none}
+  .qa .btn{flex:1 1 100%}
+}
 
 /* timers */
 .tmr{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:1px 8px;border:1px solid var(--line);background:transparent;color:var(--dim);line-height:15px;white-space:nowrap;position:relative;min-height:19px}
@@ -354,6 +379,7 @@ input[type=checkbox]{accent-color:var(--ink);width:15px;height:15px}
   <div id="banners"></div>
   <section class="hud" id="hud"></section>
   <nav class="tabs" id="tabs"></nav>
+  <section id="quick" hidden></section>
   <main id="view"><div class="boot">Setting <b>type</b>…</div></main>
 </div>
 <div id="modal" hidden></div>
@@ -487,8 +513,8 @@ window.claude = {use: async name => {
 <script>
 (() => {
 'use strict';
-/* RA.d Daily — v1.5.1 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
-const VERSION = '1.5.1';
+/* RA.d Daily — v1.6.1 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
+const VERSION = '1.6.1';
 
 /* ---------- constants ---------- */
 const COLORS = ['ink','news','grey','char','halftone','hatch','outline','rust'];   /* tones & print textures; values live in the CSS (--c-*, --on-*, --b-*) */
@@ -508,7 +534,7 @@ const S = {
   ready:new Set(), err:null, stale:false, booted:false
 };
 const KEYS = ['cfg','board','tasksRaw','comp','people','timers','tlog'];
-let view = 'ops', adminTab = 'tasks', showAll = false;
+let view = 'ops', adminTab = 'tasks', showAll = false, doneView = false;
 let sortMode = 'mine';
 try { sortMode = localStorage.getItem('cl_sort') === 'prio' ? 'prio' : 'mine'; } catch(_) {}
 let dragging = false, pendingRender = false, rafId = 0;
@@ -616,8 +642,25 @@ function canWrite(){ return S.canWrite && !S.readOnlyForced && S.role === 'owner
 
 /* ---------- domain ---------- */
 function taskActiveOn(t, d){ return (!t.archived || t.archived > d) && (!t.created || t.created <= d || (d === today() && t.created > d)); }
-function scheduledOn(t, d){ return t.kind === 'voluntary' || (t.days || []).includes(dow(d)); }
+function scheduledOn(t, d){ if (t.kind === 'oneoff') return false; return t.kind === 'voluntary' || (t.days || []).includes(dow(d)); }
 function itemOf(d, tid){ return S.comp[d]?.items?.[tid]; }
+/* one-off tasks: no days; stay on the list until checked, then done for good (shown struck through for the rest of that day) */
+const isOneoff = t => t && t.kind === 'oneoff';
+function todoSection(c){ return c && c.listType === 'todo'; }
+function oneoffOpen(t){ return isOneoff(t) && !t.done; }
+function oneoffVisible(t, T){ return isOneoff(t) && (!t.done || t.done.d === T); }
+function dueInfo(t, T){
+  if (!isOneoff(t) || !t.due || t.done) return null;
+  if (t.due < T) return {cls:'od', l:'Overdue · ' + parseD(t.due).toLocaleDateString(undefined, {month:'short', day:'numeric'})};
+  if (t.due === T) return {cls:'today', l:'Due today'};
+  const days = Math.round((parseD(t.due) - parseD(T)) / 864e5);
+  return {cls:'', l:'Due ' + (days < 7 ? parseD(t.due).toLocaleDateString(undefined, {weekday:'short'}) : parseD(t.due).toLocaleDateString(undefined, {month:'short', day:'numeric'}))};
+}
+function openTodos(){
+  const T = today(); let open = 0, dueT = 0, od = 0;
+  for (const c of allCats()) { if (catPaused(c, T)) continue; for (const t of tasksIn(c.id)) if (oneoffOpen(t) && taskActiveOn(t, T)) { open++; if (t.due === T) dueT++; else if (t.due && t.due < T) od++; } }
+  return {open, dueT, od};
+}
 function statusOf(d, tid){ const s = itemOf(d, tid)?.status; return s === 'void' ? undefined : s; }
 const COUNTS = s => s === 'done' || s === 'approved' || s === 'pending';
 function prioOf(id){ const p = S.board?.prio?.[id] || S.tasks[id]?.prio; return PRIO[p] ? p : 'med'; }
@@ -672,9 +715,38 @@ function fixFutureDates(){
 }
 
 /* ---------- actions ---------- */
+function localTask(tid, p){ S.tasksRaw = {...S.tasksRaw, [tid]: {...(S.tasksRaw[tid] || {}), ...p}}; mergeTasks(); }
+function stampFloat(cardEl){
+  if (!cardEl) return;
+  const f = document.createElement('span'); f.className = 'float'; f.textContent = 'DONE';
+  cardEl.appendChild(f); cardEl.classList.add('flash');
+}
+function writeDone(d, tid, it){
+  const path = 'completions/' + d;
+  W(path, async r => { const ex = known.has(path) || (await r.get()).exists; return ex ? r.update({items:{[tid]:it}}) : r.set({date:d, items:{[tid]:it}}); });
+  localItem(d, tid, it);
+}
+function voidDone(d, tid){
+  W('completions/' + d, async r => { if ((await r.get()).exists) return r.update({items:{[tid]:{status:'void', at:Date.now()}}}); });
+  localItem(d, tid, {status:'void'});
+}
+function setOneoff(tid, done, cardEl){
+  const t = S.tasks[tid]; if (!t || !canWrite()) return;
+  if (!done) {
+    const d0 = t.done?.d;
+    localTask(tid, {done:null}); W('tasks/' + tid, r => r.update({done:null}));
+    if (d0) voidDone(d0, tid);
+  } else if (!t.done) {
+    const T = today(), it = {status:'done', at:Date.now(), title:t.title || 'Task', by:S.me || null};
+    localTask(tid, {done:{d:T, at:it.at, by:S.me || null}}); W('tasks/' + tid, r => r.update({done:{d:T, at:it.at, by:S.me || null}}));
+    writeDone(T, tid, it); stampFloat(cardEl);
+  }
+  schedule();
+}
 function toggleTask(tid, cardEl){
   if (!canWrite()) return toast('View only.', 'err');
   const T = today(), t = S.tasks[tid]; if (!t) return;
+  if (isOneoff(t)) return setOneoff(tid, !t.done, cardEl);
   const c0 = allCats().find(x => x.id === t.cat);
   if (!scheduledOn(t, T) || (c0 && catPaused(c0, T))) return toast('Not on today’s list.');
   const path = 'completions/' + T;
@@ -683,14 +755,8 @@ function toggleTask(tid, cardEl){
     W(path, r => r.update({items:{[tid]:{status:'void', at:Date.now()}}}));
     localItem(T, tid, {status:'void'});
   } else {
-    const it = {status:'done', at:Date.now(), title:t.title || 'Task', by:S.me || null};
-    W(path, async r => { const ex = known.has(path) || (await r.get()).exists; return ex ? r.update({items:{[tid]:it}}) : r.set({date:T, items:{[tid]:it}}); });
-    localItem(T, tid, it);
-    if (cardEl) {
-      const f = document.createElement('span'); f.className = 'float';
-      f.textContent = 'DONE';
-      cardEl.appendChild(f); cardEl.classList.add('flash');
-    }
+    writeDone(T, tid, {status:'done', at:Date.now(), title:t.title || 'Task', by:S.me || null});
+    stampFloat(cardEl);
   }
   schedule();
 }
@@ -713,6 +779,7 @@ function editTimers(fn){
 function checkable(tid){
   const T = today(), t = S.tasks[tid]; if (!t) return false;
   const c0 = allCats().find(x => x.id === t.cat);
+  if (isOneoff(t)) return !t.done && !(c0 && catPaused(c0, T));
   return scheduledOn(t, T) && taskActiveOn(t, T) && !(c0 && catPaused(c0, T)) && !COUNTS(statusOf(T, tid));
 }
 function markDone(tid){ if (checkable(tid)) toggleTask(tid, document.querySelector(`.card[data-id="${CSS.escape(tid)}"]`)); }
@@ -834,7 +901,7 @@ function renderInner(){
   renderHeader(); renderBanners();
   if (!S.booted) return;
   if (!S.cfg) { $('#hud').innerHTML = ''; $('#tabs').innerHTML = ''; if (S.ready.has('cfg')) renderEmpty(); else $('#view').innerHTML = '<div class="boot">Setting <b>type</b>…</div>'; return; }
-  renderHUD(); renderTabs();
+  renderHUD(); renderTabs(); renderQuick();
   if (view === 'admin' && !isAdmin()) view = 'ops';
   sortables.splice(0).forEach(s => { try { s.destroy(); } catch(_){} });
   if (view === 'ops') renderOps();
@@ -847,7 +914,7 @@ function renderHeader(){
   const t = S.cfg?.title?.trim() || 'RA.d Daily';
   if (t !== lastTitle) {   // each word gets its own face: bold grotesk, serif italic, outlined display, slab
     lastTitle = t;
-    $('#title').innerHTML = t.split(/\s+/).map((w, i) => `<span class="w w${i % 4}">${esc(w).replace(/\./g, '<span class="dot">.</span>')}</span>`).join(' ');
+    $('#title').innerHTML = t.split(/\s+/).map((w, i) => `<span class="w w${i % 4}">${esc(w).replace(/\./g, '<span class="dot">.</span>').replace(/&#39;|’/g, '<span class="ap">’</span>')}</span>`).join(' ');
     $('#title').setAttribute('aria-label', t);
   }
   $('#subtitle').textContent = S.cfg?.subtitle ?? 'Today, in print.';
@@ -907,12 +974,17 @@ function renderHUD(){
       <div class="val">${clear ? '<span class="stamp">All clear</span>' : `${doneReq}<small>of ${req.length} done</small>`}</div>
       <div class="prog"><b style="width:${pct}%"></b></div>
       ${hudRunning()}
+      ${todoLine()}
       <div class="foot">${doneOpt ? `+${doneOpt} extra${doneOpt===1?'':'s'} · ` : ''}${vacationOn() ? (clear ? 'All set. Enjoy the break.' : 'Just the basics while you’re on break.') : (clear ? 'That’s the lot.' : req.length ? 'One thing at a time.' : 'Nothing scheduled today.')}</div>
     </div>
     <div class="stat next">
       <div class="lbl">Up next</div>
       ${next ? `<ul class="nextl">${next}</ul>` : `<div class="nofoot">${req.length ? 'Nothing left on today’s list.' : 'Nothing scheduled today.'}</div>`}
     </div>`;
+}
+function todoLine(){
+  const {open, dueT, od} = openTodos(); if (!open) return '';
+  return `<div class="todo"><b>${open}</b> open to-do${open === 1 ? '' : 's'}${dueT ? ` · <b>${dueT}</b> due today` : ''}${od ? ` · <b class="od">${od}</b> overdue` : ''}</div>`;
 }
 function hudRunning(){
   const runs = Object.entries(running()).filter(([id]) => S.tasks[id]).sort((a, b) => a[1].start - b[1].start);
@@ -927,9 +999,11 @@ function renderTabs(){
   $('#tabs').innerHTML = tabs.map(([k,l]) => `<button class="tab ${view===k?'on':''}" data-act="tab" data-v="${k}">${l}</button>`).join('');
 }
 function cardHTML(t, T){
-  const st = statusOf(T, t.id) || 'open';
+  const one = isOneoff(t);
+  const st = one ? (t.done ? 'done' : 'open') : (statusOf(T, t.id) || 'open');
   const c0 = allCats().find(x => x.id === t.cat);
-  const sched = scheduledOn(t, T) && taskActiveOn(t, T) && !(c0 && catPaused(c0, T));
+  const sched = one ? !(c0 && catPaused(c0, T)) : scheduledOn(t, T) && taskActiveOn(t, T) && !(c0 && catPaused(c0, T));
+  const due = dueInfo(t, T);
   const k = t.color ? col(t.color) : 'var(--catk)', onk = t.color ? onCol(t.color) : 'var(--catonk)';
   return `<li class="card st-${st} ${sched?'':'off'} pr-${prioOf(t.id)}" data-id="${esc(t.id)}" style="--k:${k};--onk:${onk}">
     <button class="chk" data-act="toggle" data-id="${esc(t.id)}" aria-label="${st==='done'||st==='approved'?'Uncheck':'Check off'} ${esc(t.title)}" ${sched && canWrite()?'':'disabled'}>${st==='done'||st==='approved'?'×':''}</button>
@@ -939,31 +1013,94 @@ function cardHTML(t, T){
       <div class="meta">
         ${prioTag(t.id, canWrite())}
         ${t.kind === 'voluntary' ? '<span class="pill b">optional</span>' : ''}
-        ${showAll && t.kind !== 'voluntary' ? `<span class="pill">${(t.days||[]).length===7?'Daily':(t.days||[]).map(i=>DOW[i]).join(' ')||'No days'}</span>` : ''}
+        ${due ? `<span class="pill due ${due.cls}">${esc(due.l)}</span>` : ''}
+        ${showAll && t.kind !== 'voluntary' && !one ? `<span class="pill">${(t.days||[]).length===7?'Daily':(t.days||[]).map(i=>DOW[i]).join(' ')||'No days'}</span>` : ''}
         ${t.timer || running()[t.id] ? timerUI(t.id, T) : ''}
       </div>
     </div>
     ${canWrite() && sortMode === 'mine' ? '<span class="grip" title="Drag to rank">⋮⋮</span>' : ''}
   </li>`;
 }
+function renderDone(head){
+  const T = today();
+  const rows = Object.entries(S.tasks).filter(([,t]) => isOneoff(t) && t.done && !t.archived).map(([id, t]) => ({id, ...t})).sort((a, b) => (b.done.at || 0) - (a.done.at || 0)).slice(0, 200);
+  let h = head;
+  if (!rows.length) h += `<div class="boot">Nothing checked off yet.</div>`;
+  else h += `<div class="rows">` + rows.map(t => {
+    const c = allCats().find(x => x.id === t.cat);
+    return `<div class="row" style="--k:${col(t.color || c?.color)}"><span class="when">${t.done.d === T ? 'Today' : esc(fmtDay(t.done.d))}</span><span class="grow">${esc(t.title || 'Task')}</span>${c ? `<span class="pill">${esc(c.name)}</span>` : ''}
+      ${canWrite() ? `<span class="acts2"><button class="btn ghost xs" data-act="restore" data-id="${esc(t.id)}">Restore</button><button class="btn ghost r xs" data-act="deltask" data-id="${esc(t.id)}">Delete</button></span>` : ''}</div>`;
+  }).join('') + `</div>`;
+  $('#view').innerHTML = h;
+}
+/* quick add lives outside #view so the board keeps updating while you type */
+const QA_NEW = '__new_todo';
+function renderQuick(){
+  const q = $('#quick');
+  const on = S.booted && S.cfg && view === 'ops' && canWrite();
+  q.hidden = !on; if (!on) return;
+  if (!q.firstChild) {
+    q.innerHTML = `<form class="qa" id="qa-f" autocomplete="off">
+      <label class="qa-t"><span class="sr" style="position:absolute;left:-9999px">Quick add a to-do</span><input type="text" id="qa-t" maxlength="200" placeholder="+ Quick add a to-do…" enterkeyhint="done"></label>
+      <label class="fld"><span>Section</span><select id="qa-c"></select></label>
+      <label class="fld"><span>Due (optional)</span><input type="date" id="qa-d"></label>
+      <button class="btn sm" type="submit">Add</button></form>`;
+  }
+  const sel = $('#qa-c');
+  if (document.activeElement !== sel) {
+    const cs = allCats(), todo = cs.filter(todoSection);
+    let last = ''; try { last = localStorage.getItem('rd_qa_cat') || ''; } catch(_) {}
+    const cur = cs.some(c => c.id === last) ? last : (todo[0]?.id || QA_NEW);
+    const opts = cs.map(c => `<option value="${esc(c.id)}">${esc(c.name)}${todoSection(c) ? '' : ' (daily)'}</option>`).join('') + (todo.length ? '' : `<option value="${QA_NEW}">+ New To-do section</option>`);
+    if (sel.dataset.sig !== opts + cur) { sel.innerHTML = opts; sel.value = cur; sel.dataset.sig = opts + cur; }
+  }
+}
+function quickAdd(){
+  if (!canWrite()) return;
+  const inp = $('#qa-t'), title = inp.value.trim(); if (!title) { inp.focus(); return; }
+  const T = today(); let cat = $('#qa-c').value; const due = $('#qa-d').value || '';
+  if (cat === QA_NEW || !allCats().some(c => c.id === cat)) {
+    cat = 'todo' + uid().slice(0, 4);
+    const cs = cats(); cs.unshift({id:cat, name:'To-do', color:'char', days:[0,1,2,3,4,5,6], vacPause:false, listType:'todo'});
+    patch('config/main', {categories:cs}, 0);
+    toast('Made a To-do section for one-offs.', 'ok');
+  }
+  try { localStorage.setItem('rd_qa_cat', cat); } catch(_) {}
+  const tid = uid();
+  const task = {title, cat, days:[], kind:'oneoff', verify:false, color:null, note:'', prio:'med', due, done:null, created:T, archived:null};
+  localTask(tid, task); W('tasks/' + tid, r => r.set(task));
+  saveBoard({order: {...(S.board?.order || {}), [cat]: [tid, ...tasksIn(cat).map(t => t.id).filter(x => x !== tid)]}});
+  inp.value = ''; $('#qa-d').value = ''; inp.focus();
+  schedule();
+}
+document.addEventListener('submit', e => { if (e.target.id === 'qa-f') { e.preventDefault(); quickAdd(); } });
 function renderOps(){
   const T = today();
+  const anyOneoff = Object.values(S.tasks).some(t => isOneoff(t) && !t.archived);
+  if (doneView && !anyOneoff) doneView = false;
   let h = `<div class="bar"><div class="inline">
-      <div class="seg"><button class="${!showAll?'on':''}" data-act="showall" data-v="0">Today</button><button class="${showAll?'on':''}" data-act="showall" data-v="1">All</button></div>
+      <div class="seg"><button class="${!showAll&&!doneView?'on':''}" data-act="showall" data-v="0">Today</button><button class="${showAll&&!doneView?'on':''}" data-act="showall" data-v="1">All</button>${anyOneoff ? `<button class="${doneView?'on':''}" data-act="showall" data-v="2">Done</button>` : ''}</div>
       <div class="seg"><button class="${sortMode==='mine'?'on':''}" data-act="sort" data-v="mine">My order</button><button class="${sortMode==='prio'?'on':''}" data-act="sort" data-v="prio">Priority</button></div></div>
-    <span class="dim mono-lbl" style="flex:1 1 200px;min-width:0">${sortMode==='mine' ? both('Drag cards to rank · tap a tag to change priority', 'Drag to rank · tap tag for priority') : both('Sorted by priority · switch to My order to drag', 'Sorted by priority')}</span></div><div class="board">`;
+    <span class="dim mono-lbl" style="flex:1 1 200px;min-width:0">${doneView ? both('Checked one-offs · restore anything checked by mistake', 'Checked one-offs') : sortMode==='mine' ? both('Drag cards to rank · tap a tag to change priority', 'Drag to rank · tap tag for priority') : both('Sorted by priority · switch to My order to drag', 'Sorted by priority')}</span></div><div class="board">`;
+  if (doneView) return renderDone(h.replace('<div class="board">', ''));
   let shown = 0;
   for (const c of allCats()) {
     const paused = catPaused(c, T);
     if (paused && !showAll) continue;
-    let list = tasksIn(c.id);
-    if (!showAll) list = list.filter(t => scheduledOn(t, T) && taskActiveOn(t, T));
+    let list = tasksIn(c.id).filter(t => !isOneoff(t) || oneoffVisible(t, T));
+    if (!showAll) list = list.filter(t => isOneoff(t) ? taskActiveOn(t, T) : scheduledOn(t, T) && taskActiveOn(t, T));
     if (sortMode === 'prio') list = byPrio(list);
+    // one-offs due today or overdue float to the top, soonest first
+    const urgent = t => oneoffOpen(t) && t.due && t.due <= T;
+    list = list.filter(urgent).sort((a, b) => a.due.localeCompare(b.due)).concat(list.filter(t => !urgent(t)));
     if (!list.length && !showAll) continue;
     shown++;
-    const doneN = list.filter(t => COUNTS(statusOf(T, t.id))).length;
+    const daily = list.filter(t => !isOneoff(t));
+    const doneN = daily.filter(t => COUNTS(statusOf(T, t.id))).length;
+    const openN = list.filter(oneoffOpen).length + daily.filter(t => scheduledOn(t, T) && !COUNTS(statusOf(T, t.id))).length;
+    const countHTML = (todoSection(c) || !daily.length) ? `${openN}<small> open</small>` : `${doneN}<small>/${daily.length}</small>`;
     h += `<div class="col ${txClass(c.color)} ${paused?'paused':''}" style="--k:${col(c.color)};--kb:${bgOf(c.color)};--catk:${col(c.color)};--onk:${onCol(c.color)};--catonk:${onCol(c.color)}"><div class="in">
-      <div class="colh"><h3>${esc(c.name)}</h3><span class="ct">${paused ? '<span class="pill vac">Paused</span>' : `${doneN}<small>/${list.length}</small>`}</span></div>
+      <div class="colh"><h3>${esc(c.name)}</h3><span class="ct">${paused ? '<span class="pill vac">Paused</span>' : countHTML}</span></div>
       <ul class="list" data-cat="${esc(c.id)}">${list.map(t => cardHTML(t, T)).join('') || '<li class="empty">Nothing here</li>'}</ul>
     </div></div>`;
   }
@@ -1122,19 +1259,19 @@ function renderAdmin(){
   $('#view').innerHTML = h;
 }
 function adTasks(){
-  let h = `<p class="hint" style="margin:0 0 14px">Edit inline — changes save automatically. Priority can also be changed by tapping the tag on a card.</p>`;
+  let h = `<p class="hint" style="margin:0 0 14px">Edit inline — changes save automatically. Priority can also be changed by tapping the tag on a card. One-offs stay on the list until checked; checked ones are under Checklist → Done.</p>`;
   for (const c of S.cfg.categories || []) {
-    const list = tasksIn(c.id);
+    const list = tasksIn(c.id).filter(t => !(isOneoff(t) && t.done));
     h += `<div class="panel" style="--k:${col(c.color)};--kb:${bgOf(c.color)}"><div class="in">
       <h4><span>${esc(c.name)} <span class="dim">· ${list.length}</span></span>
       <button class="btn xs" data-act="addtask" data-id="${esc(c.id)}">+ Task</button></h4>
-      ${list.length ? `<div class="thead"><span>Task</span><span>Section</span><span>Priority</span><span>Days</span><span>Type</span><span>Tone</span><span></span></div>` : ''}
+      ${list.length ? `<div class="thead"><span>Task</span><span>Section</span><span>Priority</span><span>Days / due</span><span>Type</span><span>Tone</span><span></span></div>` : ''}
       ${list.map(t => `<div class="trow" data-task="${esc(t.id)}" style="--k:${t.color?col(t.color):col(c.color)}">
         <div class="t-title" data-lbl="Task"><input type="text" data-f="title" value="${esc(t.title)}" placeholder="Task name"></div>
         <div data-lbl="Section"><select data-f="cat">${(S.cfg.categories||[]).map(o => `<option value="${esc(o.id)}" ${o.id===t.cat?'selected':''}>${esc(o.name)}</option>`).join('')}</select></div>
         <div data-lbl="Priority"><select data-f="prio">${Object.entries(PRIO).map(([k,v]) => `<option value="${k}" ${prioOf(t.id)===k?'selected':''}>${v.l}</option>`).join('')}</select></div>
-        <div class="t-days" data-lbl="Days">${daysHTML('tday', t.id, t.days)}</div>
-        <div data-lbl="Type"><select data-f="kind"><option value="required" ${t.kind!=='voluntary'?'selected':''}>Daily list</option><option value="voluntary" ${t.kind==='voluntary'?'selected':''}>Optional</option></select>
+        <div class="t-days" data-lbl="${isOneoff(t) ? 'Due (optional)' : 'Days'}">${isOneoff(t) ? `<input type="date" data-f="due" value="${esc(t.due || '')}" style="max-width:170px">` : daysHTML('tday', t.id, t.days)}</div>
+        <div data-lbl="Type"><select data-f="kind"><option value="required" ${!t.kind||t.kind==='required'?'selected':''}>Daily list</option><option value="voluntary" ${t.kind==='voluntary'?'selected':''}>Optional</option><option value="oneoff" ${isOneoff(t)?'selected':''}>One-off</option></select>
           <label class="ck" style="margin-top:8px" title="Show Start/Stop and + Time on this task"><input type="checkbox" data-f="timer" ${t.timer?'checked':''}> Timer</label></div>
         <div class="t-col" data-lbl="Tone">${swatches('tcolor', t.id, t.color, true)}</div>
         <div><button class="btn ghost r xs" data-act="deltask" data-id="${esc(t.id)}">Delete</button></div>
@@ -1147,11 +1284,12 @@ function adTasks(){
 }
 function adSections(){
   const cs = cats();
-  let h = `<p class="hint" style="margin:0 0 14px">Sections are the columns on the checklist. Default days are used for new tasks; “Apply” pushes them to every task in the section.</p>`;
+  let h = `<p class="hint" style="margin:0 0 14px">Sections are the columns on the checklist. Default days are used for new tasks; “Apply” pushes them to every task in the section. In a To-do list section, new tasks are one-offs: no days, and they stay until checked.</p>`;
   h += cs.map((c,i) => `<div class="panel" style="--k:${col(c.color)};--kb:${bgOf(c.color)}"><div class="in">
     <div class="grid2" data-cat="${esc(c.id)}">
       <label class="fld"><span>Name</span><input type="text" data-cf="name" value="${esc(c.name)}"></label>
       <div class="fld"><span>Tone</span>${swatches('ccolor', c.id, c.color, false)}</div>
+      <label class="fld"><span>List type</span><select data-cf="listType"><option value="daily" ${!todoSection(c)?'selected':''}>Daily checklist</option><option value="todo" ${todoSection(c)?'selected':''}>To-do list (one-offs)</option></select></label>
       <div class="fld"><span>Default days</span><div class="inline">${daysHTML('cday', c.id, c.days)}<button class="btn ghost xs" data-act="capply" data-id="${esc(c.id)}">Apply to tasks</button></div></div>
       <div class="fld"><span>Order</span><div class="inline">
         <button class="btn ghost xs" data-act="cup" data-id="${esc(c.id)}" ${i===0?'disabled':''}>▲ Up</button>
@@ -1165,7 +1303,7 @@ function adSettings(){
   return `<div class="panel" style="--k:var(--c-acid)"><div class="in"><h4 class="mk">Masthead</h4><div class="grid2">
     <label class="fld"><span>Title</span><input type="text" data-sf="title" value="${esc(c.title||'')}" placeholder="RA.d Daily"></label>
     <label class="fld"><span>Subtitle</span><input type="text" data-sf="subtitle" value="${esc(c.subtitle||'')}" placeholder="Today, in print."></label>
-  </div><p class="hint">Title words alternate heavy and hairline; any full stop prints in rust. Checkmarks reset at midnight on each device's own clock.</p></div></div>
+  </div><p class="hint">Title words alternate a heavy headline face and a typewriter italic, in the case you type. Apostrophes and full stops print in rust. Checkmarks reset at midnight on each device's own clock.</p></div></div>
   ${vacationPanel()}
   <div class="panel" style="--k:var(--c-blue)"><div class="in"><h4 class="mk">Backup</h4>
     <p class="hint" style="margin:0 0 10px">The server also keeps a daily copy in its backups folder.</p>
@@ -1226,7 +1364,8 @@ document.addEventListener('click', async e => {
   switch (a) {
     case 'tab': view = v; location.hash = v; break;
     case 'atab': adminTab = v; break;
-    case 'showall': showAll = v === '1'; break;
+    case 'showall': showAll = v === '1'; doneView = v === '2'; break;
+    case 'restore': setOneoff(id, false); return;
     case 'sort': sortMode = v; try { localStorage.setItem('cl_sort', v); } catch(_) {} break;
     case 'toggle': toggleTask(id, b.closest('.card')); return;
     case 'tstart': startTimer(id); return;
@@ -1243,7 +1382,8 @@ document.addEventListener('click', async e => {
     case 'addtask': {
       const c = (S.cfg.categories||[]).find(x => x.id === id);
       const tid = uid();
-      W('tasks/' + tid, r => r.set({title:'New task', cat:id, days:(c && c.days) || [0,1,2,3,4,5,6], kind: c && /volunt|optional|bonus/i.test(c.name) ? 'voluntary' : 'required', verify:false, color:null, note:'', prio:'med', created:T, archived:null}));
+      const kind = todoSection(c) ? 'oneoff' : c && /volunt|optional|bonus/i.test(c.name) ? 'voluntary' : 'required';
+      W('tasks/' + tid, r => r.set({title: kind === 'oneoff' ? 'New to-do' : 'New task', cat:id, days: kind === 'oneoff' ? [] : (c && c.days) || [0,1,2,3,4,5,6], kind, verify:false, color:null, note:'', prio:'med', due:'', done:null, created:T, archived:null}));
       setTimeout(() => { const inp = document.querySelector(`[data-task="${tid}"] input[data-f="title"]`); if (inp) { inp.focus(); inp.select(); } }, 400);
       return;
     }
@@ -1276,9 +1416,10 @@ document.addEventListener('click', async e => {
       return;
     }
     case 'cdel': {
-      const c = cats().find(x => x.id === id); const n = tasksIn(id).length;
+      const c = cats().find(x => x.id === id); const n = tasksIn(id).filter(t => !(isOneoff(t) && t.done)).length;
       if (n) return confirmBox({title:'Section not empty', body:`Move or delete the ${n} task(s) in ${esc(c?.name)} first.`, ok:'OK'});
       if (!await confirmBox({title:'Delete section', body:`Delete ${esc(c?.name)}?`, ok:'Delete', danger:true})) return;
+      tasksIn(id).forEach(t => W('tasks/' + t.id, r => r.update({archived:T})));   // checked one-offs go with it
       patch('config/main', {categories:cats().filter(x => x.id !== id)}, 0); return;
     }
     case 'acct-add': {
