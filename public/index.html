@@ -1,29 +1,29 @@
 <!DOCTYPE html>
-<!-- RA.d Daily v1.6.1 (based on Daily Checklist v2.4.5) -->
+<!-- RA.d Daily v1.7.0 (based on Daily Checklist v2.4.5) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RA.d Daily</title>
-<meta name="theme-color" content="#151515">
-<meta name="color-scheme" content="dark">
+<title>Robin’s Daily</title>
+<meta name="theme-color" content="#d9d4c7">
+<meta name="color-scheme" content="light dark">
 <script>
 /* Day / Night: both dark. "auto" follows the device clock (Day 7am–7pm). */
 window.RD_THEME=function(){var p='auto';try{p=localStorage.getItem('rd_theme')||'auto';}catch(_){}
 var h=new Date().getHours(),t=p==='day'||p==='night'?p:(h>=7&&h<19?'day':'night');
-document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='day'?'#1f1e1b':'#0f0f0e';return p;};
+document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='day'?'#d9d4c7':'#0f0f0e';return p;};
 window.RD_THEME();
 </script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="apple-mobile-web-app-title" content="RA.d Daily">
+<meta name="apple-mobile-web-app-title" content="Robin’s Daily">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@900&family=Courier+Prime:ital@1&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <style>
-/* ===== RA.d Daily v1.6.1 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
+/* ===== RA.d Daily v1.7.0 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
 :root{
   color-scheme:dark;
   --f:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;            /* body + italics */
@@ -32,14 +32,18 @@ window.RD_THEME();
   --fr:'Martian Mono','DM Mono',ui-monospace,monospace;                /* heavy + wide */
 }
 /* Newsprint on black. One spot ink (faded rust); everything else is tone and print texture. */
-/* Day: warm charcoal page */
+/* Day: light newsprint page, dark ink (warm grey, never bright white) */
 :root,html[data-theme=day]{
-  --paper:#1f1e1b;--paper2:#292825;--ink:#e6e1d5;--line:#57544d;--dim:#a19c90;--dim2:#726e66;--veil:rgba(0,0,0,.68);
-  --rust:#b85a40;--news:#d3c9b2;--grey:#8f8b81;--char:#403e3a;--mute:#6b6760;
-  --on:#1a1917;--t-blue:#b3ad9f;--grain-op:.13;--bg-op:.018;
+  color-scheme:light;
+  --paper:#d9d4c7;--paper2:#e3dfd4;--ink:#1b1a18;--line:#a6a194;--dim:#56524a;--dim2:#7a756b;--veil:rgba(27,26,24,.45);
+  --rust:#a44a33;--news:#b5aa8d;--grey:#8c877c;--char:#3b3935;--mute:#6b665d;
+  --on:#1b1a18;--t-blue:#4a463f;--grain-op:.11;--bg-op:.032;
+  --on-ink:#e3dfd4;--on-news:#1b1a18;--on-grey:#1b1a18;--on-char:#e3dfd4;--on-halftone:#1b1a18;--on-hatch:#e3dfd4;--on-outline:#e3dfd4;
 }
 /* Night: near-black page, everything a step dimmer */
 html[data-theme=night]{
+  color-scheme:dark;
+  --on-ink:#0f0f0e;--on-news:#0f0f0e;--on-grey:#0f0f0e;--on-char:#c9c5bc;--on-halftone:#0f0f0e;--on-hatch:#c9c5bc;--on-outline:#0f0f0e;
   --paper:#0f0f0e;--paper2:#181816;--ink:#c9c5bc;--line:#393835;--dim:#8a867e;--dim2:#5c5a56;--veil:rgba(0,0,0,.75);
   --rust:#9c4c37;--news:#b0a893;--grey:#77736b;--char:#302f2c;--mute:#55534f;
   --on:#0f0f0e;--t-blue:#958f83;--grain-op:.1;--bg-op:.014;
@@ -48,13 +52,13 @@ html[data-theme=night]{
   /* interface accents, all mapped to the newsprint set */
   --c-red:var(--rust);--c-acid:var(--news);--c-blue:var(--grey);--c-pink:var(--mute);--c-teal:var(--grey);--c-orange:var(--news);--c-violet:var(--mute);
   /* section inks: --c = the ink used for shadows/fills, --on = text on it, --b = the slab itself */
-  --c-ink:var(--ink);--on-ink:var(--on);--b-ink:var(--ink);
-  --c-news:var(--news);--on-news:var(--on);--b-news:var(--news);
-  --c-grey:var(--grey);--on-grey:var(--on);--b-grey:var(--grey);
-  --c-char:var(--char);--on-char:var(--ink);--b-char:var(--char);
-  --c-halftone:var(--grey);--on-halftone:var(--on);--b-halftone:radial-gradient(circle,var(--ink) 0 1.25px,transparent 1.6px) 0 0/6px 6px,var(--paper2);
-  --c-hatch:var(--mute);--on-hatch:var(--ink);--b-hatch:repeating-linear-gradient(-45deg,var(--ink) 0 1.3px,transparent 1.3px 6px),var(--paper2);
-  --c-outline:var(--dim);--on-outline:var(--on);--b-outline:transparent;
+  --c-ink:var(--ink);--b-ink:var(--ink);
+  --c-news:var(--news);--b-news:var(--news);
+  --c-grey:var(--grey);--b-grey:var(--grey);
+  --c-char:var(--char);--b-char:var(--char);
+  --c-halftone:var(--grey);--b-halftone:radial-gradient(circle,var(--ink) 0 1.25px,transparent 1.6px) 0 0/6px 6px,var(--paper2);
+  --c-hatch:var(--mute);--b-hatch:repeating-linear-gradient(-45deg,var(--ink) 0 1.3px,transparent 1.3px 6px),var(--paper2);
+  --c-outline:var(--dim);--b-outline:transparent;
   --c-rust:var(--rust);--on-rust:#f1eadc;--b-rust:var(--rust);
 }
 body{transition:background-color .6s,color .6s}
@@ -66,7 +70,7 @@ body{min-height:100vh;overflow-x:hidden;position:relative}
 /* newsprint grain */
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:400;opacity:var(--grain-op);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
-body::after{filter:invert(1)}
+html[data-theme=night] body::after{filter:invert(1)}
 /* huge day-of-month, set behind everything */
 #bgnum{position:fixed;right:-3vw;bottom:-12vh;font-family:var(--fm);font-weight:100;font-stretch:75%;font-size:min(70vw,700px);line-height:.8;letter-spacing:-.06em;color:var(--ink);opacity:var(--bg-op);pointer-events:none;z-index:0;user-select:none}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -165,7 +169,7 @@ a{color:var(--t-blue)}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;min-height:40px}
 .empty{padding:16px 0;font-family:var(--fx);font-weight:300;font-style:italic;font-size:13px;color:var(--dim);border-bottom:1px solid var(--line)}
 .card{--k:var(--grey);--onk:var(--on);position:relative;display:flex;align-items:flex-start;gap:12px;padding:13px 2px 12px;border-bottom:1px solid var(--line);touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background .15s}
-.card:hover{background:rgba(255,255,255,.025)}
+.card:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
 .card .chk{flex:none;position:relative;width:20px;height:20px;margin-top:1px;border:1px solid var(--dim);background:transparent;display:grid;place-items:center;color:var(--onk);font-family:var(--fm);font-weight:300;font-stretch:75%;font-size:15px;line-height:1;padding:0}
 .card .chk::before{content:"";position:absolute;inset:-12px}
 .card .chk:hover:not(:disabled){border-color:var(--ink)}
@@ -309,7 +313,7 @@ input[type=checkbox]{accent-color:var(--ink);width:15px;height:15px}
 /* ---------- login ---------- */
 #gate{position:fixed;inset:0;z-index:250;display:grid;place-items:center;padding:20px;background:var(--paper)}
 #gate[hidden]{display:none}
-#gate .gbig{position:absolute;left:-1vw;bottom:-6vh;font-family:var(--fm);font-weight:100;font-stretch:75%;font-size:46vw;line-height:.8;letter-spacing:-.06em;color:var(--ink);opacity:.06;pointer-events:none}
+#gate .gbig{position:absolute;right:-3vw;bottom:-12vh;font-family:var(--fm);font-weight:100;font-stretch:75%;font-size:min(70vw,700px);line-height:.8;letter-spacing:-.06em;color:var(--ink);opacity:var(--bg-op);pointer-events:none;user-select:none}
 #gate .box{width:min(380px,100%);background:var(--paper);border-top:3px solid var(--ink);border-bottom:1px solid var(--line);position:relative}
 #gate .in{padding:22px 0 26px}
 #gate h2{margin:0 0 6px;font-family:var(--fr);font-weight:700;font-size:34px;letter-spacing:-.04em;line-height:.95;text-transform:uppercase}
@@ -384,7 +388,7 @@ input[type=checkbox]{accent-color:var(--ink);width:15px;height:15px}
 </div>
 <div id="modal" hidden></div>
 <div id="toasts"></div>
-<div id="gate" hidden><div class="gbig" aria-hidden="true">IN</div><div class="box"><div class="in">
+<div id="gate" hidden><div class="gbig" id="gnum" aria-hidden="true"></div><div class="box"><div class="in">
   <h2 id="gate-t">Log in</h2><p id="gate-s">Sign in to continue.</p>
   <form id="gate-f" autocomplete="on">
     <label class="fld"><span>Name</span><input type="text" id="g-name" autocomplete="username" required></label>
@@ -394,6 +398,7 @@ input[type=checkbox]{accent-color:var(--ink);width:15px;height:15px}
     <button class="btn" type="submit" id="g-btn">Log in</button>
   </form></div></div></div>
 
+<script>document.getElementById('gnum').textContent = new Date().getDate();</script>
 <script>
 /* Self-hosted data layer: provides the same claude.use("db"|"user") interface the dashboard expects, backed by this server. */
 (() => {
@@ -513,8 +518,8 @@ window.claude = {use: async name => {
 <script>
 (() => {
 'use strict';
-/* RA.d Daily — v1.6.1 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
-const VERSION = '1.6.1';
+/* RA.d Daily — v1.7.0 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
+const VERSION = '1.7.0';
 
 /* ---------- constants ---------- */
 const COLORS = ['ink','news','grey','char','halftone','hatch','outline','rust'];   /* tones & print textures; values live in the CSS (--c-*, --on-*, --b-*) */

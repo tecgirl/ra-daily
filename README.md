@@ -1,6 +1,6 @@
-# RA.d Daily v1.6.1 (self-hosted)
+# RA.d Daily v1.7.0 (self-hosted)
 
-A personal daily checklist with colour-coded sections, priorities (High / Med / Low), drag-to-rank, vacation mode and a History tab. It's styled after the darker 90s Ray Gun spreads, like newsprint on black: hairline rules, newspaper-style columns, and contrast that comes from type size and weight rather than boxes and shadows. Sections are told apart by tone and print texture (ink, newsprint, grey, charcoal, halftone, hatch, outline), with faded rust as the only colour. It's set entirely in monospace fonts and is always dark, with a Day and a Night version.
+A personal daily checklist with colour-coded sections, priorities (High / Med / Low), drag-to-rank, vacation mode and a History tab. It's styled after the darker 90s Ray Gun spreads, like newsprint on black: hairline rules, newspaper-style columns, and contrast that comes from type size and weight rather than boxes and shadows. Sections are told apart by tone and print texture (ink, newsprint, grey, charcoal, halftone, hatch, outline), with faded rust as the only colour. It's set entirely in monospace fonts, with a light Day version and a dark Night version.
 
 It's based on Daily Checklist v2.4.5 and works the same way: one small Node.js server, **no dependencies**, data stored as JSON files.
 
@@ -76,6 +76,6 @@ To start over, stop the server and delete `db.json`. It re-seeds the starter sec
 ## Changing the look
 
 - **Title and subtitle:** Admin → Settings → Masthead. Title words alternate a heavy headline face (Chivo Mono) and a typewriter italic (Courier Prime), in exactly the case you type. Apostrophes and full stops print in rust.
-- **Day / Night:** the button in the header cycles **Auto → Day → Night**. Both stay dark: Day is a warm charcoal, and Night is near-black with everything a step dimmer. Auto switches at 7am and 7pm on the device's own clock. Each device remembers its own choice.
-- **Icons:** `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-512.png`. Replace them at the same names to rebrand. The home-screen name is in `public/site.webmanifest`.
+- **Day / Night:** the button in the header cycles **Auto → Day → Night**. Day is a light newsprint page with dark ink (warm grey, not bright white); Night is near-black with everything a step dimmer. Auto switches to Day at 7am and to Night at 7pm on the device's own clock. Each device remembers its own choice.
+- **Icons:** `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-512.png`. Replace them at the same names to rebrand. The home-screen name (“Robin’s Daily”) is in `public/site.webmanifest` and the `apple-mobile-web-app-title` line of `public/index.html`.
 - Fonts (Chivo Mono, Courier Prime, Martian Mono and DM Mono) load from Google Fonts, and drag-to-rank loads from cdnjs. Without internet access, the page falls back to system monospace fonts and drag-to-rank is turned off.
