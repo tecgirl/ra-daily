@@ -1,4 +1,4 @@
-# RA.d Daily v1.7.0 (self-hosted)
+# RA.d Daily v1.7.1 (self-hosted)
 
 A personal daily checklist with colour-coded sections, priorities (High / Med / Low), drag-to-rank, vacation mode and a History tab. It's styled after the darker 90s Ray Gun spreads, like newsprint on black: hairline rules, newspaper-style columns, and contrast that comes from type size and weight rather than boxes and shadows. Sections are told apart by tone and print texture (ink, newsprint, grey, charcoal, halftone, hatch, outline), with faded rust as the only colour. It's set entirely in monospace fonts, with a light Day version and a dark Night version.
 
@@ -6,7 +6,7 @@ It's based on Daily Checklist v2.4.5 and works the same way: one small Node.js s
 
 ## One-offs and quick add
 
-- **Quick add** sits above the board on the Checklist. Type a to-do and press Enter. Pick the section and an optional due date beside it. If you don't have a To-do section yet, choose *+ New To-do section* and one is made for you.
+- **Quick add:** tap **+ Add** at the right end of the tabs to open it (it closes with the same tab, the ×, or Escape). Type a to-do and press Enter; it stays open so you can add several. Pick the section and an optional due date beside it. If you don't have a To-do section yet, choose *+ New To-do section* and one is made for you.
 - **One-off tasks** have no days. They stay on the list until you check them, then they're done for good (struck through for the rest of that day, then moved to **Checklist → Done**, where you can Restore or Delete them).
 - **Due dates:** cards show *Due Fri*, *Due today* or *Overdue*, and anything due today or overdue moves to the top of its section.
 - **Sections** have a **List type** (Admin → Sections): *Daily checklist* or *To-do list*. New tasks added to a To-do list section are one-offs. You can also make any single task a one-off with the Type menu in Admin → Tasks.

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- RA.d Daily v1.7.0 (based on Daily Checklist v2.4.5) -->
+<!-- RA.d Daily v1.7.1 (based on Daily Checklist v2.4.5) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -23,7 +23,7 @@ window.RD_THEME();
 <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@900&family=Courier+Prime:ital@1&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <style>
-/* ===== RA.d Daily v1.7.0 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
+/* ===== RA.d Daily v1.7.1 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
 :root{
   color-scheme:dark;
   --f:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;            /* body + italics */
@@ -201,7 +201,15 @@ button.prio:hover{border-color:var(--ink);color:var(--ink)}
 .card.pr-high:not(.st-done):not(.st-approved) .ttl{font-weight:500}
 
 /* quick add + one-offs */
-#quick{margin:-6px 0 24px}
+#quick{margin:-8px 0 24px;animation:qaIn .16s ease-out}
+@keyframes qaIn{from{opacity:0;translate:0 -6px}}
+.tab-add{counter-increment:none;margin-left:auto;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.tab-add::before{content:none}
+.tab-add i{font-style:normal;font-family:var(--fm);font-weight:300;font-stretch:75%;font-size:20px;line-height:.6;display:inline-block;transition:rotate .16s}
+.tab-add.open{border-bottom-color:var(--rust)}
+.tab-add.open i{rotate:45deg}
+.qa-x{align-self:flex-end;background:none;border:1px solid var(--line);color:var(--dim);width:34px;height:34px;font-size:18px;line-height:1;padding:0}
+.qa-x:hover{border-color:var(--ink);color:var(--ink)}
 .qa{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .qa .qa-t{flex:1 1 260px;min-width:0}
 #qa-t{font-size:15px;border:0;border-bottom:1px solid var(--dim2);padding:9px 2px 8px;background:transparent}
@@ -221,7 +229,8 @@ button.prio:hover{border-color:var(--ink);color:var(--ink)}
   .qa .qa-t{flex-basis:100%}
   .qa .fld{flex:1 1 40%}
   .qa select,.qa input[type=date]{width:100%;max-width:none}
-  .qa .btn{flex:1 1 100%}
+  .qa .btn{flex:1 1 auto}
+  .qa-x{flex:none}
 }
 
 /* timers */
@@ -518,8 +527,8 @@ window.claude = {use: async name => {
 <script>
 (() => {
 'use strict';
-/* RA.d Daily — v1.7.0 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
-const VERSION = '1.7.0';
+/* RA.d Daily — v1.7.1 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
+const VERSION = '1.7.1';
 
 /* ---------- constants ---------- */
 const COLORS = ['ink','news','grey','char','halftone','hatch','outline','rust'];   /* tones & print textures; values live in the CSS (--c-*, --on-*, --b-*) */
@@ -539,7 +548,7 @@ const S = {
   ready:new Set(), err:null, stale:false, booted:false
 };
 const KEYS = ['cfg','board','tasksRaw','comp','people','timers','tlog'];
-let view = 'ops', adminTab = 'tasks', showAll = false, doneView = false;
+let view = 'ops', adminTab = 'tasks', showAll = false, doneView = false, qaOpen = false;
 let sortMode = 'mine';
 try { sortMode = localStorage.getItem('cl_sort') === 'prio' ? 'prio' : 'mine'; } catch(_) {}
 let dragging = false, pendingRender = false, rafId = 0;
@@ -1001,7 +1010,8 @@ function hudRunning(){
 function renderTabs(){
   const tabs = [['ops','Checklist'],['hist','History']];
   if (isAdmin()) tabs.push(['admin','Admin']);
-  $('#tabs').innerHTML = tabs.map(([k,l]) => `<button class="tab ${view===k?'on':''}" data-act="tab" data-v="${k}">${l}</button>`).join('');
+  $('#tabs').innerHTML = tabs.map(([k,l]) => `<button class="tab ${view===k?'on':''}" data-act="tab" data-v="${k}">${l}</button>`).join('')
+    + (canWrite() ? `<button class="tab tab-add ${qaOpen && view==='ops'?'open':''}" data-act="qa-toggle" aria-expanded="${qaOpen && view==='ops'}" aria-controls="quick" title="${qaOpen && view==='ops' ? 'Close quick add' : 'Quick add a to-do'}"><i>+</i> ${qaOpen && view==='ops' ? 'Close' : 'Add'}</button>` : '');
 }
 function cardHTML(t, T){
   const one = isOneoff(t);
@@ -1042,14 +1052,15 @@ function renderDone(head){
 const QA_NEW = '__new_todo';
 function renderQuick(){
   const q = $('#quick');
-  const on = S.booted && S.cfg && view === 'ops' && canWrite();
+  const on = S.booted && S.cfg && view === 'ops' && canWrite() && qaOpen;
   q.hidden = !on; if (!on) return;
   if (!q.firstChild) {
     q.innerHTML = `<form class="qa" id="qa-f" autocomplete="off">
       <label class="qa-t"><span class="sr" style="position:absolute;left:-9999px">Quick add a to-do</span><input type="text" id="qa-t" maxlength="200" placeholder="+ Quick add a to-do…" enterkeyhint="done"></label>
       <label class="fld"><span>Section</span><select id="qa-c"></select></label>
       <label class="fld"><span>Due (optional)</span><input type="date" id="qa-d"></label>
-      <button class="btn sm" type="submit">Add</button></form>`;
+      <button class="btn sm" type="submit">Add</button>
+      <button class="qa-x" type="button" data-act="qa-toggle" aria-label="Close quick add" title="Close">×</button></form>`;
   }
   const sel = $('#qa-c');
   if (document.activeElement !== sel) {
@@ -1079,6 +1090,14 @@ function quickAdd(){
   schedule();
 }
 document.addEventListener('submit', e => { if (e.target.id === 'qa-f') { e.preventDefault(); quickAdd(); } });
+function toggleQuick(force){
+  const open = force ?? !(qaOpen && view === 'ops');
+  qaOpen = open;
+  if (open && view !== 'ops') { view = 'ops'; try { history.replaceState(null, '', '#ops'); } catch(_) {} }
+  render();
+  if (open) setTimeout(() => $('#qa-t')?.focus(), 30);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && qaOpen && $('#quick')?.contains(document.activeElement) && $('#modal').hidden) { toggleQuick(false); } });
 function renderOps(){
   const T = today();
   const anyOneoff = Object.values(S.tasks).some(t => isOneoff(t) && !t.archived);
@@ -1367,10 +1386,11 @@ document.addEventListener('click', async e => {
   const a = b.dataset.act, id = b.dataset.id, v = b.dataset.v;
   const T = today();
   switch (a) {
-    case 'tab': view = v; location.hash = v; break;
+    case 'tab': view = v; location.hash = v; if (v !== 'ops') qaOpen = false; break;
     case 'atab': adminTab = v; break;
     case 'showall': showAll = v === '1'; doneView = v === '2'; break;
     case 'restore': setOneoff(id, false); return;
+    case 'qa-toggle': toggleQuick(); return;
     case 'sort': sortMode = v; try { localStorage.setItem('cl_sort', v); } catch(_) {} break;
     case 'toggle': toggleTask(id, b.closest('.card')); return;
     case 'tstart': startTimer(id); return;
