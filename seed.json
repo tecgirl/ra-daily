@@ -207,7 +207,8 @@
   "note": "",
   "prio": "med",
   "created": "__TODAY__",
-  "archived": null
+  "archived": null,
+  "timer": true
  },
  "tasks/s2": {
   "title": "Collect references",
@@ -318,7 +319,8 @@
   "note": "",
   "prio": "med",
   "created": "__TODAY__",
-  "archived": null
+  "archived": null,
+  "timer": true
  },
  "tasks/b1": {
   "title": "Learn something new",

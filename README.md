@@ -1,8 +1,18 @@
-# RA.d Daily v1.4.0 (self-hosted)
+# RA.d Daily v1.5.1 (self-hosted)
 
 A personal daily checklist with colour-coded sections, priorities (High / Med / Low), drag-to-rank, vacation mode and a History tab. It's styled after the darker 90s Ray Gun spreads, like newsprint on black: hairline rules, newspaper-style columns, and contrast that comes from type size and weight rather than boxes and shadows. Sections are told apart by tone and print texture (ink, newsprint, grey, charcoal, halftone, hatch, outline), with faded rust as the only colour. It's set entirely in monospace fonts and is always dark, with a Day and a Night version.
 
 It's based on Daily Checklist v2.4.5 and works the same way: one small Node.js server, **no dependencies**, data stored as JSON files.
+
+## Task timers
+
+Turn on **Timer** for a task under **Admin → Tasks** (it's under Type). That task then gets:
+
+- **Start / Stop** on its card. A running timer is saved on the server, so it keeps going through reloads and shows live on your other devices (and to viewers). Running timers also appear in the Today block at the top.
+- On **Stop** you choose: **Log time** (you can edit the minutes first, and tick *Check it off for today*), **Keep timing**, or **Discard**.
+- **+ Time** to log minutes by hand, for today or an earlier day.
+
+Logged time shows on the card (today's total), in **History → Day by day** (each entry, with Delete), and in **History → Trends** (total, by task, by section, per week).
 
 ## Who can do what
 
@@ -57,7 +67,7 @@ To start over, stop the server and delete `db.json`. It re-seeds the starter sec
 
 ## Changing the look
 
-- **Title and subtitle:** Admin → Settings → Masthead. Each word of the title gets a different typeface.
+- **Title and subtitle:** Admin → Settings → Masthead. Title words alternate heavy/wide and hairline/condensed, and any full stop prints in rust.
 - **Day / Night:** the button in the header cycles **Auto → Day → Night**. Both stay dark: Day is a warm charcoal, and Night is near-black with everything a step dimmer. Auto switches at 7am and 7pm on the device's own clock. Each device remembers its own choice.
 - **Icons:** `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-512.png`. Replace them at the same names to rebrand. The home-screen name is in `public/site.webmanifest`.
 - Fonts (Martian Mono and DM Mono) load from Google Fonts, and drag-to-rank loads from cdnjs. Without internet access, the page falls back to system monospace fonts and drag-to-rank is turned off.

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- RA.d Daily v1.4.0 (based on Daily Checklist v2.4.5) -->
+<!-- RA.d Daily v1.5.1 (based on Daily Checklist v2.4.5) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -23,7 +23,7 @@ window.RD_THEME();
 <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,100..800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <style>
-/* ===== RA.d Daily v1.4.0 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
+/* ===== RA.d Daily v1.5.1 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
 :root{
   color-scheme:dark;
   --f:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;            /* body + italics */
@@ -85,13 +85,14 @@ a{color:var(--t-blue)}
 .sys{display:inline-flex;gap:7px;align-items:center;min-width:0}
 .sys i{width:6px;height:6px;background:var(--ink);display:inline-block;border-radius:50%}
 .sys i.off{background:var(--rust)}
-.brand h1{margin:0;font-family:var(--fr);font-weight:700;font-stretch:100%;font-size:clamp(46px,11vw,150px);line-height:.86;letter-spacing:-.065em;color:var(--ink);overflow-wrap:anywhere;text-shadow:.018em .014em 0 var(--rust)}
-.brand h1 .w{display:inline-block;margin-right:.16em}
-.brand h1 .w1{font-family:var(--fx);font-weight:300;font-style:italic;font-stretch:normal;letter-spacing:-.08em;color:var(--t-blue);text-shadow:none;rotate:-2deg;translate:0 .03em}
-.brand h1 .w2{font-family:var(--fm);font-weight:100;font-stretch:75%;letter-spacing:-.03em;color:var(--ink);text-shadow:none;font-size:.9em}
-.brand h1 .w3{font-family:var(--fr);font-weight:300;font-stretch:112.5%;font-size:.42em;letter-spacing:.02em;color:var(--dim);text-shadow:none;vertical-align:top}
-.mast-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.brand .sub{font-family:var(--fx);font-weight:300;font-style:italic;font-size:clamp(14px,1.5vw,17px);line-height:1.2;color:var(--dim);max-width:40ch}
+.brand h1{margin:0;font-family:var(--fr);font-weight:800;font-stretch:112.5%;font-size:clamp(54px,12vw,172px);line-height:.8;letter-spacing:-.055em;color:var(--ink);overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.3em}
+.brand h1 .w{display:inline-block}
+/* odd words: same family, opposite extreme — hairline, condensed, spaced caps */
+.brand h1 .w1,.brand h1 .w3{font-family:var(--fm);font-weight:100;font-stretch:75%;letter-spacing:.04em;text-transform:uppercase;font-size:1.02em}
+.brand h1 .w2{color:var(--dim)}
+.brand h1 .dot{color:var(--rust)}
+.mast-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.brand .sub{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;line-height:1.3;color:var(--dim);max-width:46ch}
 .mast-v{position:absolute;right:0;top:40px;writing-mode:vertical-rl;font-family:var(--fm);font-weight:200;font-stretch:75%;font-size:12px;letter-spacing:.16em;white-space:nowrap;color:var(--dim)}
 .topr{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .who{font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:6px 2px;color:var(--dim)}
@@ -154,13 +155,12 @@ a{color:var(--t-blue)}
 .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:44px 0;align-items:start;margin:0 -18px;clip-path:inset(-40px 18px -40px 18px)}
 .col{--k:var(--grey);--onk:var(--on);min-width:0;padding:0 18px;border-left:1px solid var(--line)}
 .colh{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 0 15px;margin-bottom:4px}
-.colh::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--kb,var(--k))}
-.col.ol .colh::after{background:transparent;border:1px dashed var(--ink)}
+.colh::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ink)}
 .colh h3{margin:0;font-family:var(--fr);font-weight:600;font-stretch:100%;font-size:15px;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
 .colh .ct{font-family:var(--fm);font-weight:200;font-stretch:75%;font-size:34px;line-height:.8;letter-spacing:-.04em;white-space:nowrap}
 .colh .ct small{font-size:.55em;color:var(--dim)}
 .col.paused .colh h3,.col.paused .card{opacity:.45}
-.col.paused .colh::after{background:repeating-linear-gradient(-45deg,var(--line) 0 1px,transparent 1px 5px)}
+.col.paused .colh::after{background:var(--line)}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;min-height:40px}
 .empty{padding:16px 0;font-family:var(--fx);font-weight:300;font-style:italic;font-size:13px;color:var(--dim);border-bottom:1px solid var(--line)}
 .card{--k:var(--grey);--onk:var(--on);position:relative;display:flex;align-items:flex-start;gap:12px;padding:13px 2px 12px;border-bottom:1px solid var(--line);touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background .15s}
@@ -192,8 +192,27 @@ button.prio{cursor:pointer;position:relative}
 button.prio::before{content:"";position:absolute;inset:-8px -4px}
 button.prio:hover{border-color:var(--ink);color:var(--ink)}
 .prio.high{border-color:var(--rust);color:var(--ink)}
-.prio.low{border-color:transparent;padding-left:0;padding-right:0;font-family:var(--fx);font-style:italic;font-weight:300;text-transform:lowercase;letter-spacing:0;font-size:12px}
+.prio.low{color:var(--dim2)}
 .card.pr-high:not(.st-done):not(.st-approved) .ttl{font-weight:500}
+
+/* timers */
+.tmr{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:1px 8px;border:1px solid var(--line);background:transparent;color:var(--dim);line-height:15px;white-space:nowrap;position:relative;min-height:19px}
+button.tmr::after{content:"";position:absolute;inset:-8px -3px}
+button.tmr:hover{border-color:var(--ink);color:var(--ink)}
+.tmr.go::before{content:"";border-left:6px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent}
+.tmr.ghost{border-color:transparent;padding-left:2px;padding-right:2px}
+.tmr.on{border-color:var(--ink);color:var(--ink)}
+.tmr.on i,.hud-run i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--rust);animation:blink 1.6s steps(2) infinite;flex:none}
+@keyframes blink{50%{opacity:.2}}
+.tclock{font-family:var(--fm);font-weight:300;font-stretch:75%;font-size:13px;letter-spacing:.03em;text-transform:none;font-variant-numeric:tabular-nums}
+.pill.tsum{color:var(--ink);font-family:var(--fm);font-weight:300;font-stretch:75%;font-size:12.5px;letter-spacing:.02em;text-transform:none}
+.hud-run{display:flex;flex-direction:column;gap:8px;margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px}
+.hud-run>div{display:flex;align-items:center;gap:10px;min-width:0}
+.hud-run .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.hud-run .tclock{font-size:16px}
+.tb-er{color:var(--ink);border-left:3px solid var(--rust);padding-left:8px;font-size:12px;margin-bottom:12px}
+.tb-er:empty{display:none}
+#modal input[type=number]{font-family:var(--fm);font-weight:300;font-stretch:75%;font-size:22px;padding:4px 8px}
 
 /* ---------- history ---------- */
 .section-t{font-size:10px;letter-spacing:.24em;text-transform:uppercase;margin:32px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--ink);display:flex;align-items:baseline;gap:12px}
@@ -203,6 +222,9 @@ button.prio:hover{border-color:var(--ink);color:var(--ink)}
 .row::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;background:var(--k,var(--ink))}
 .row .grow{flex:1;min-width:150px;font-weight:500}
 .row .when{font-size:11px;color:var(--dim);min-width:110px;letter-spacing:.04em}
+.row .tm{font-family:var(--fm);font-weight:300;font-stretch:75%;font-size:17px;min-width:54px;text-align:right}
+.sub-t{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:14px 0 0;padding-bottom:4px}
+.tb.tt{grid-template-columns:minmax(80px,160px) 1fr 78px}
 
 /* ---------- admin ---------- */
 .subtabs{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:24px;border-bottom:1px solid var(--line)}
@@ -465,8 +487,8 @@ window.claude = {use: async name => {
 <script>
 (() => {
 'use strict';
-/* RA.d Daily — v1.4.0 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
-const VERSION = '1.4.0';
+/* RA.d Daily — v1.5.1 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
+const VERSION = '1.5.1';
 
 /* ---------- constants ---------- */
 const COLORS = ['ink','news','grey','char','halftone','hatch','outline','rust'];   /* tones & print textures; values live in the CSS (--c-*, --on-*, --b-*) */
@@ -482,10 +504,10 @@ const PRIO_CYCLE = {high:'med', med:'low', low:'high'};
 /* ---------- state ---------- */
 const S = {
   db:null, user:null, me:null, role:null, myName:'', canWrite:true, readOnlyForced:false,
-  cfg:null, board:null, tasks:{}, tasksRaw:{}, comp:{}, people:{},
+  cfg:null, board:null, tasks:{}, tasksRaw:{}, comp:{}, people:{}, timers:null, tlog:{},
   ready:new Set(), err:null, stale:false, booted:false
 };
-const KEYS = ['cfg','board','tasksRaw','comp','people'];
+const KEYS = ['cfg','board','tasksRaw','comp','people','timers','tlog'];
 let view = 'ops', adminTab = 'tasks', showAll = false;
 let sortMode = 'mine';
 try { sortMode = localStorage.getItem('cl_sort') === 'prio' ? 'prio' : 'mine'; } catch(_) {}
@@ -672,6 +694,109 @@ function toggleTask(tid, cardEl){
   }
   schedule();
 }
+/* ---------- time tracking ----------
+   timers/main   {running:{taskId:{start,by}}}   one shared doc, so a running timer shows on every device
+   timelog/<day> {date, entries:{id:{task,title,cat,min,start,end,how:'timer'|'manual',at,by}}}  */
+function running(){ return (S.timers && S.timers.running) || {}; }
+function timeOn(d, tid){ return Object.values(S.tlog[d]?.entries || {}).filter(e => !tid || e.task === tid).reduce((s, e) => s + (+e.min || 0), 0); }
+const fmtMin = m => { m = Math.round(m); return m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? ' ' + (m % 60) + 'm' : ''}` : `${m}m`; };
+const fmtClock = ms => { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + pad(m) : m) + ':' + pad(x); };
+function editTimers(fn){
+  if (!canWrite()) return toast('View only.', 'err');
+  const run = {...running()}; fn(run); S.timers = {running: run};   // show it straight away
+  W('timers/main', async r => {                                    // then apply to the latest copy, so another device's timer isn't lost
+    const snap = await r.get(); const cur = {...((snap.exists && snap.data().running) || {})}; fn(cur);
+    return r.set({running: cur});
+  });
+  schedule();
+}
+function checkable(tid){
+  const T = today(), t = S.tasks[tid]; if (!t) return false;
+  const c0 = allCats().find(x => x.id === t.cat);
+  return scheduledOn(t, T) && taskActiveOn(t, T) && !(c0 && catPaused(c0, T)) && !COUNTS(statusOf(T, tid));
+}
+function markDone(tid){ if (checkable(tid)) toggleTask(tid, document.querySelector(`.card[data-id="${CSS.escape(tid)}"]`)); }
+function addLog(d, e){
+  const t = S.tasks[e.task] || {}, id = 'e' + uid(), path = 'timelog/' + d;
+  const entry = {...e, title: t.title || 'Task', cat: t.cat || null, at: Date.now(), by: S.me || null};
+  S.tlog = {...S.tlog, [d]: {date: d, ...(S.tlog[d] || {}), entries: {...(S.tlog[d]?.entries || {}), [id]: entry}}};
+  W(path, async r => { const snap = await r.get(); return snap.exists ? r.update({entries: {[id]: entry}}) : r.set({date: d, entries: {[id]: entry}}); });
+  schedule();
+}
+function delLog(d, id){
+  if (S.tlog[d]?.entries) { const en = {...S.tlog[d].entries}; delete en[id]; S.tlog = {...S.tlog, [d]: {...S.tlog[d], entries: en}}; }
+  W('timelog/' + d, async r => {
+    const snap = await r.get(); if (!snap.exists) return;
+    const doc = snap.data(), en = {...(doc.entries || {})}; delete en[id];
+    return Object.keys(en).length ? r.set({...doc, entries: en}) : r.delete();
+  });
+  schedule();
+}
+function startTimer(tid){ editTimers(run => { if (!run[tid]) run[tid] = {start: Date.now(), by: S.me || null}; }); }
+async function stopTimer(tid){
+  const r0 = running()[tid]; if (!r0 || !canWrite()) return;
+  const end = Date.now(), mins = Math.max(1, Math.round((end - r0.start) / 60000));
+  const d = dkey(new Date(r0.start)), t = S.tasks[tid] || {};
+  const can = d === today() && checkable(tid);
+  const res = await timeBox({title: 'Stop timer', task: t.title, note: `Started ${fmtWhen(r0.start)}${d !== today() ? ', ' + fmtDay(d) : ''} · ${fmtClock(end - r0.start)}`,
+    minutes: mins, check: can, checkOn: can, ok: 'Log time', cancel: 'Keep timing', discard: true});
+  if (!res) return;                                   // closed: the timer keeps running
+  editTimers(run => { delete run[tid]; });
+  if (res.discard) return toast('Timer discarded.');
+  addLog(d, {task: tid, min: res.minutes, start: r0.start, end, how: 'timer'});
+  if (res.check) markDone(tid);
+  toast(`Logged ${fmtMin(res.minutes)}.`, 'ok');
+}
+async function manualLog(tid){
+  const t = S.tasks[tid]; if (!t || !canWrite()) return;
+  const T = today();
+  const res = await timeBox({title: 'Log time', task: t.title, minutes: '', date: T, check: checkable(tid), checkOn: false});
+  if (!res) return;
+  addLog(res.date, {task: tid, min: res.minutes, how: 'manual'});
+  if (res.check && res.date === T) markDone(tid);
+  toast(`Logged ${fmtMin(res.minutes)}${res.date !== T ? ' for ' + fmtDay(res.date) : ''}.`, 'ok');
+}
+function timeBox({title, task, note = '', minutes = '', date = null, check = false, checkOn = false, ok = 'Log time', cancel = 'Cancel', discard = false}){
+  return new Promise(res => {
+    const m = $('#modal'), T = today();
+    m.innerHTML = `<div class="box"><div class="in"><h5>${esc(title)}</h5>
+      <p><b>${esc(task || 'Task')}</b>${note ? `<br><span class="dim">${esc(note)}</span>` : ''}</p>
+      <div style="display:grid;grid-template-columns:${date !== null ? '1fr 1fr' : '1fr'};gap:12px;margin-bottom:14px">
+        <label class="fld"><span>Minutes</span><input type="number" id="tb-min" min="1" max="1440" step="1" inputmode="numeric" value="${esc(minutes)}"></label>
+        ${date !== null ? `<label class="fld"><span>Day</span><input type="date" id="tb-date" value="${esc(date)}" max="${T}"></label>` : ''}
+      </div>
+      ${check ? `<label class="ck" id="tb-ckw" style="margin-bottom:16px"><input type="checkbox" id="tb-chk" ${checkOn ? 'checked' : ''}> Check it off for today</label>` : ''}
+      <div class="tb-er" id="tb-er"></div>
+      <div class="acts">${discard ? '<button class="btn ghost r sm" data-x="d" style="margin-right:auto">Discard</button>' : ''}<button class="btn ghost sm" data-x="0">${esc(cancel)}</button><button class="btn sm" data-x="1">${esc(ok)}</button></div></div></div>`;
+    m.hidden = false;
+    const q = s => m.querySelector(s);
+    const done = v => { m.hidden = true; m.innerHTML = ''; m.onclick = null; document.removeEventListener('keydown', key); res(v); };
+    const submit = () => {
+      const min = Math.round(Number(q('#tb-min').value));
+      const d = date !== null ? q('#tb-date').value : null;
+      if (!(min >= 1 && min <= 1440)) { q('#tb-er').textContent = 'Enter minutes between 1 and 1440.'; q('#tb-min').focus(); return; }
+      if (date !== null && (!/^\d{4}-\d{2}-\d{2}$/.test(d || '') || d > T)) { q('#tb-er').textContent = 'Pick today or an earlier day.'; return; }
+      done({minutes: min, date: d, check: !!q('#tb-chk')?.checked && (d === null || d === T)});
+    };
+    const key = e => { if (e.key === 'Escape') done(null); if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); submit(); } };
+    document.addEventListener('keydown', key);
+    q('#tb-date')?.addEventListener('change', () => { const w = q('#tb-ckw'); if (w) w.hidden = q('#tb-date').value !== T; });
+    m.onclick = e => { const b = e.target.closest('[data-x]'); if (b) { if (b.dataset.x === '1') submit(); else if (b.dataset.x === 'd') done({discard: true}); else done(null); } else if (e.target === m) done(null); };
+    setTimeout(() => { const i = q('#tb-min'); i.focus(); i.select(); }, 30);
+  });
+}
+function timerUI(tid, T){
+  const r = running()[tid], tot = timeOn(T, tid), w = canWrite();
+  let h = '';
+  if (r) h += w ? `<button class="tmr on" data-act="tstop" data-id="${esc(tid)}" aria-label="Stop timer"><i></i><span class="tclock" data-start="${r.start}">${fmtClock(Date.now() - r.start)}</span>Stop</button>`
+                : `<span class="tmr on"><i></i><span class="tclock" data-start="${r.start}">${fmtClock(Date.now() - r.start)}</span></span>`;
+  else if (w) h += `<button class="tmr go" data-act="tstart" data-id="${esc(tid)}">Start</button>`;
+  if (w) h += `<button class="tmr ghost" data-act="tlog" data-id="${esc(tid)}" title="Add time by hand">+ Time</button>`;
+  if (tot) h += `<span class="pill tsum" title="Logged today">${fmtMin(tot)}</span>`;
+  return h;
+}
+setInterval(() => { document.querySelectorAll('.tclock[data-start]').forEach(el => { el.textContent = fmtClock(Date.now() - Number(el.dataset.start)); }); }, 1000);
+
 function localItem(d, tid, it){
   const c = S.comp[d] ? {...S.comp[d], items:{...(S.comp[d].items||{})}} : {date:d, items:{}};
   c.items[tid] = {...(c.items[tid]||{}), ...it};
@@ -722,7 +847,7 @@ function renderHeader(){
   const t = S.cfg?.title?.trim() || 'RA.d Daily';
   if (t !== lastTitle) {   // each word gets its own face: bold grotesk, serif italic, outlined display, slab
     lastTitle = t;
-    $('#title').innerHTML = t.split(/\s+/).map((w, i) => `<span class="w w${i % 4}">${esc(w)}</span>`).join(' ');
+    $('#title').innerHTML = t.split(/\s+/).map((w, i) => `<span class="w w${i % 4}">${esc(w).replace(/\./g, '<span class="dot">.</span>')}</span>`).join(' ');
     $('#title').setAttribute('aria-label', t);
   }
   $('#subtitle').textContent = S.cfg?.subtitle ?? 'Today, in print.';
@@ -781,12 +906,20 @@ function renderHUD(){
       <div class="lbl dateline">${both('Today — ' + fmtLong(T), fmtShort(T))}${vacationOn() ? '<span class="pill vac">Vacation mode</span>' : ''}</div>
       <div class="val">${clear ? '<span class="stamp">All clear</span>' : `${doneReq}<small>of ${req.length} done</small>`}</div>
       <div class="prog"><b style="width:${pct}%"></b></div>
+      ${hudRunning()}
       <div class="foot">${doneOpt ? `+${doneOpt} extra${doneOpt===1?'':'s'} · ` : ''}${vacationOn() ? (clear ? 'All set. Enjoy the break.' : 'Just the basics while you’re on break.') : (clear ? 'That’s the lot.' : req.length ? 'One thing at a time.' : 'Nothing scheduled today.')}</div>
     </div>
     <div class="stat next">
       <div class="lbl">Up next</div>
       ${next ? `<ul class="nextl">${next}</ul>` : `<div class="nofoot">${req.length ? 'Nothing left on today’s list.' : 'Nothing scheduled today.'}</div>`}
     </div>`;
+}
+function hudRunning(){
+  const runs = Object.entries(running()).filter(([id]) => S.tasks[id]).sort((a, b) => a[1].start - b[1].start);
+  const tot = timeOn(today());
+  if (!runs.length && !tot) return '';
+  return `<div class="hud-run">${runs.map(([id, r]) => `<div><i></i><span class="tclock" data-start="${r.start}">${fmtClock(Date.now() - r.start)}</span><span class="nm">${esc(S.tasks[id].title)}</span>${canWrite() ? `<button class="tmr" data-act="tstop" data-id="${esc(id)}">Stop</button>` : ''}</div>`).join('')}
+    ${tot ? `<div class="dim">${fmtMin(tot)} logged today</div>` : ''}</div>`;
 }
 function renderTabs(){
   const tabs = [['ops','Checklist'],['hist','History']];
@@ -807,6 +940,7 @@ function cardHTML(t, T){
         ${prioTag(t.id, canWrite())}
         ${t.kind === 'voluntary' ? '<span class="pill b">optional</span>' : ''}
         ${showAll && t.kind !== 'voluntary' ? `<span class="pill">${(t.days||[]).length===7?'Daily':(t.days||[]).map(i=>DOW[i]).join(' ')||'No days'}</span>` : ''}
+        ${t.timer || running()[t.id] ? timerUI(t.id, T) : ''}
       </div>
     </div>
     ${canWrite() && sortMode === 'mine' ? '<span class="grip" title="Drag to rank">⋮⋮</span>' : ''}
@@ -840,7 +974,7 @@ function renderOps(){
     document.querySelectorAll('.list[data-cat]').forEach(ul => {
       sortables.push(new Sortable(ul, {
         animation:160, delay:160, delayOnTouchOnly:true, touchStartThreshold:6,
-        filter:'.chk,.prio,.empty', preventOnFilter:false, draggable:'.card',
+        filter:'.chk,.prio,.tmr,.empty', preventOnFilter:false, draggable:'.card',
         ghostClass:'ghost-card', chosenClass:'drag-card',
         onStart:() => { dragging = true; },
         onEnd:() => { dragging = false; saveOrder(ul.dataset.cat, [...ul.querySelectorAll('.card')].map(li => li.dataset.id)); if (pendingRender) schedule(); }
@@ -888,7 +1022,7 @@ function renderTrends(){
   const seg = `<div class="bar"><div class="inline">${histToggle()}<div class="seg">${[[14,'2 weeks'],[28,'4 weeks'],[84,'12 weeks']].map(([v,l]) => `<button class="${n===v?'on':''}" data-act="trange" data-v="${v}">${l}</button>`).join('')}</div></div>
     <span class="dim mono-lbl">Patterns through yesterday · just for noticing</span></div>`;
   const tracked = D.days.filter(x => x.e);
-  if (!tracked.length) { $('#view').innerHTML = seg + `<div class="boot">Trends show up after a few days of using the checklist.</div>`; return; }
+  if (!tracked.length) { $('#view').innerHTML = seg + `<div class="boot">Trends show up after a few days of using the checklist.</div>` + (timePanel(n) ? `<div class="tr-grid">${timePanel(n)}</div>` : ''); return; }
   const E = tracked.reduce((s,x) => s + x.e, 0), Dn = tracked.reduce((s,x) => s + x.dn, 0);
   // weekly
   const weeks = [];
@@ -919,8 +1053,36 @@ function renderTrends(){
       ${secs.map(s => bar(s.name, s.p, s.x ? ` +${s.x}` : '', col(s.color))).join('')}
       ${D.secs.filter(s => !s.e && s.x).map(s => `<div class="tb"><span class="tb-l">${esc(s.name)}</span><span class="tb-t"></span><span class="tb-v">+${s.x}<small> extra</small></span></div>`).join('')}
     </div></div>
+    ${timePanel(n)}
   </div>`;
   $('#view').innerHTML = h;
+}
+function tbar(label, frac, val, k){
+  return `<div class="tb tt"><span class="tb-l">${esc(label)}</span><span class="tb-t"><b style="width:${Math.round(frac * 100)}%;--k:${k || 'var(--ink)'}"></b></span><span class="tb-v">${esc(val)}</span></div>`;
+}
+function timePanel(n){
+  const T = today(), from = addDays(T, -n);
+  const byTask = {}, bySec = {}, weeks = [];
+  let total = 0, daysWith = 0;
+  for (let d = from; d <= T; d = addDays(d, 1)) {
+    const en = Object.values(S.tlog[d]?.entries || {}); if (!en.length) continue;
+    daysWith++;
+    const ws = addDays(d, -((dow(d) + 6) % 7)); let w = weeks.find(q => q.ws === ws); if (!w) weeks.push(w = {ws, m:0});
+    for (const e of en) {
+      const m = +e.min || 0; total += m; w.m += m;
+      const t = S.tasks[e.task], cid = t?.cat || e.cat, c = allCats().find(x => x.id === cid);
+      const bt = byTask[e.task] || (byTask[e.task] = {name: t?.title || e.title || 'Task', color: t?.color || c?.color, m:0}); bt.m += m;
+      const bs = bySec[cid || '-'] || (bySec[cid || '-'] = {name: c?.name || 'Other', color: c?.color, m:0}); bs.m += m;
+    }
+  }
+  if (!total) return '';
+  const tasks = Object.values(byTask).sort((a, b) => b.m - a.m).slice(0, 6), secs = Object.values(bySec).sort((a, b) => b.m - a.m);
+  const mx = a => Math.max(...a.map(x => x.m), 1);
+  return `<div class="panel tr-wide" style="--k:var(--ink)"><div class="in"><h4 class="mk">Time logged</h4>
+      <div class="tr-big"><span>${fmtMin(total)}</span><small>across ${daysWith} day${daysWith === 1 ? '' : 's'}, including today</small></div></div></div>
+    <div class="panel" style="--k:var(--ink)"><div class="in"><h4 class="mk">By task</h4>${tasks.map(x => tbar(x.name, x.m / mx(tasks), fmtMin(x.m), col(x.color))).join('')}</div></div>
+    <div class="panel" style="--k:var(--ink)"><div class="in"><h4 class="mk">By section</h4>${secs.map(x => tbar(x.name, x.m / mx(secs), fmtMin(x.m), col(x.color))).join('')}</div></div>
+    ${weeks.length > 1 ? `<div class="panel" style="--k:var(--ink)"><div class="in"><h4 class="mk">Time per week</h4>${weeks.map(w => tbar('Wk of ' + parseD(w.ws).toLocaleDateString(undefined, {month:'short', day:'numeric'}), w.m / mx(weeks), fmtMin(w.m))).join('')}</div></div>` : ''}`;
 }
 function renderHistory(){
   if (histMode === 'trends') return renderTrends();
@@ -928,14 +1090,21 @@ function renderHistory(){
   for (let i = 0; i < 14; i++) {
     const d = addDays(T, -i);
     const items = Object.entries(S.comp[d]?.items || {}).filter(([,it]) => COUNTS(it.status)).sort((a,b) => (a[1].at||0) - (b[1].at||0));
-    if (!items.length) continue;
-    h += `<div class="section-t">${i===0?'Today':i===1?'Yesterday':esc(fmtDay(d))} <i>${items.length} done</i></div><div class="rows">`;
+    const logs = Object.entries(S.tlog[d]?.entries || {}).sort((a,b) => (a[1].start || a[1].at || 0) - (b[1].start || b[1].at || 0));
+    if (!items.length && !logs.length) continue;
+    const tmin = logs.reduce((s, [,e]) => s + (+e.min || 0), 0);
+    h += `<div class="section-t">${i===0?'Today':i===1?'Yesterday':esc(fmtDay(d))} <i>${items.length} done${tmin ? ' · ' + fmtMin(tmin) + ' logged' : ''}</i></div><div class="rows">`;
     h += items.map(([tid,it]) => {
       const t = S.tasks[tid]; const c = allCats().find(x => x.id === t?.cat);
       return `<div class="row" style="--k:${col(t?.color || c?.color)}"><span class="when">${esc(fmtWhen(it.at))}</span><span class="grow">${esc(it.title || t?.title || 'Task')}</span>${c?`<span class="pill">${esc(c.name)}</span>`:''}</div>`;
     }).join('') + '</div>';
+    if (logs.length) h += `<div class="sub-t">Time</div><div class="rows">` + logs.map(([eid, e]) => {
+      const t = S.tasks[e.task]; const c = allCats().find(x => x.id === (t?.cat || e.cat));
+      const when = e.how === 'timer' && e.start ? `${fmtWhen(e.start)}–${fmtWhen(e.end)}` : 'Added by hand';
+      return `<div class="row" style="--k:${col(t?.color || c?.color)}"><span class="when">${esc(when)}</span><span class="grow">${esc(t?.title || e.title || 'Task')}</span><span class="tm">${fmtMin(e.min)}</span>${canWrite() ? `<button class="btn ghost r xs" data-act="tlogdel" data-d="${esc(d)}" data-id="${esc(eid)}" aria-label="Delete this time entry">Delete</button>` : ''}</div>`;
+    }).join('') + '</div>';
   }
-  $('#view').innerHTML = `<div class="bar">${histToggle()}<span class="dim mono-lbl">Last two weeks</span></div>` + (h || `<div class="boot">Nothing checked off yet.</div>`);
+  $('#view').innerHTML = `<div class="bar">${histToggle()}<span class="dim mono-lbl">Last two weeks</span></div>` + (h || `<div class="boot">Nothing checked off or logged yet.</div>`);
 }
 
 /* ---------- admin ---------- */
@@ -965,7 +1134,8 @@ function adTasks(){
         <div data-lbl="Section"><select data-f="cat">${(S.cfg.categories||[]).map(o => `<option value="${esc(o.id)}" ${o.id===t.cat?'selected':''}>${esc(o.name)}</option>`).join('')}</select></div>
         <div data-lbl="Priority"><select data-f="prio">${Object.entries(PRIO).map(([k,v]) => `<option value="${k}" ${prioOf(t.id)===k?'selected':''}>${v.l}</option>`).join('')}</select></div>
         <div class="t-days" data-lbl="Days">${daysHTML('tday', t.id, t.days)}</div>
-        <div data-lbl="Type"><select data-f="kind"><option value="required" ${t.kind!=='voluntary'?'selected':''}>Daily list</option><option value="voluntary" ${t.kind==='voluntary'?'selected':''}>Optional</option></select></div>
+        <div data-lbl="Type"><select data-f="kind"><option value="required" ${t.kind!=='voluntary'?'selected':''}>Daily list</option><option value="voluntary" ${t.kind==='voluntary'?'selected':''}>Optional</option></select>
+          <label class="ck" style="margin-top:8px" title="Show Start/Stop and + Time on this task"><input type="checkbox" data-f="timer" ${t.timer?'checked':''}> Timer</label></div>
         <div class="t-col" data-lbl="Tone">${swatches('tcolor', t.id, t.color, true)}</div>
         <div><button class="btn ghost r xs" data-act="deltask" data-id="${esc(t.id)}">Delete</button></div>
         <div class="note-in"><input type="text" data-f="note" value="${esc(t.note||'')}" placeholder="Optional note shown on the card"></div>
@@ -995,7 +1165,7 @@ function adSettings(){
   return `<div class="panel" style="--k:var(--c-acid)"><div class="in"><h4 class="mk">Masthead</h4><div class="grid2">
     <label class="fld"><span>Title</span><input type="text" data-sf="title" value="${esc(c.title||'')}" placeholder="RA.d Daily"></label>
     <label class="fld"><span>Subtitle</span><input type="text" data-sf="subtitle" value="${esc(c.subtitle||'')}" placeholder="Today, in print."></label>
-  </div><p class="hint">Each word of the title is set in a different typeface. Checkmarks reset at midnight on each device's own clock.</p></div></div>
+  </div><p class="hint">Title words alternate heavy and hairline; any full stop prints in rust. Checkmarks reset at midnight on each device's own clock.</p></div></div>
   ${vacationPanel()}
   <div class="panel" style="--k:var(--c-blue)"><div class="in"><h4 class="mk">Backup</h4>
     <p class="hint" style="margin:0 0 10px">The server also keeps a daily copy in its backups folder.</p>
@@ -1059,6 +1229,10 @@ document.addEventListener('click', async e => {
     case 'showall': showAll = v === '1'; break;
     case 'sort': sortMode = v; try { localStorage.setItem('cl_sort', v); } catch(_) {} break;
     case 'toggle': toggleTask(id, b.closest('.card')); return;
+    case 'tstart': startTimer(id); return;
+    case 'tstop': stopTimer(id); return;
+    case 'tlog': manualLog(id); return;
+    case 'tlogdel': if (canWrite() && await confirmBox({title:'Delete time entry?', body:'This removes it from History and Trends.', ok:'Delete', danger:true})) delLog(b.dataset.d, id); return;
     case 'prio': if (!canWrite()) return; setPrio(id, PRIO_CYCLE[prioOf(id)]); return;
     case 'theme': cycleTheme(); break;
     case 'hmode': histMode = v === 'days' ? 'days' : 'trends'; try { localStorage.setItem('cl_hist', histMode); } catch(_) {} break;
@@ -1156,7 +1330,7 @@ function onField(e){
     const f = t.dataset.f; const val = t.type === 'checkbox' ? t.checked : t.value;
     if (f === 'prio') { setPrio(tr.dataset.task, val); return; }
     patch('tasks/' + tr.dataset.task, {[f]: val}, e.type === 'change' ? 0 : 500);
-    if (f === 'kind' || f === 'cat') setTimeout(schedule, 50);
+    if (f === 'kind' || f === 'cat' || f === 'timer') setTimeout(schedule, 50);
     return;
   }
   const cr = t.closest('[data-cat]');
@@ -1203,7 +1377,7 @@ async function boot(){
   S.db = db; S.user = user;
   try { S.role = await user.role(); S.myName = (await user.me()).name; S.me = await user.id(); } catch(_) {}
   S.canWrite = S.role === 'owner';
-  sub('config/main','cfg'); sub('board/main','board'); sub('tasks','tasksRaw'); sub('completions','comp'); sub('people','people');
+  sub('config/main','cfg'); sub('board/main','board'); sub('tasks','tasksRaw'); sub('completions','comp'); sub('people','people'); sub('timers/main','timers'); sub('timelog','tlog');
   setTimeout(() => { if (!allReady()) { S.stale = true; S.booted = true; schedule(); } }, 10000);
   setInterval(() => { const t = today(), th = document.documentElement.dataset.theme; window.RD_THEME && window.RD_THEME(); if (t !== lastDay || th !== document.documentElement.dataset.theme) { lastDay = t; schedule(); } }, 30000);
 }
