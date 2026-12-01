@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- RA.d Daily v1.7.2 (based on Daily Checklist v2.4.5) -->
+<!-- RA.d Daily v1.7.3 (based on Daily Checklist v2.4.5) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -23,7 +23,7 @@ window.RD_THEME();
 <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@900&family=Courier+Prime:ital@1&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <style>
-/* ===== RA.d Daily v1.7.2 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
+/* ===== RA.d Daily v1.7.3 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
 :root{
   color-scheme:dark;
   --f:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;            /* body + italics */
@@ -218,6 +218,7 @@ button.prio:hover{border-color:var(--ink);color:var(--ink)}
 .qa select,.qa input[type=date]{width:auto}
 .qa select{max-width:190px}
 .qa .btn{align-self:flex-end;padding:9px 16px}
+.qa-hint{flex:1 1 100%;font-family:var(--fx);font-weight:300;font-style:italic;font-size:12.5px;color:var(--dim);margin-top:-2px}
 .pill.due{border:1px solid var(--line);padding:0 6px}
 .pill.due.today{border-color:var(--ink);color:var(--ink)}
 .pill.due.od{border-color:var(--rust);color:var(--ink)}
@@ -534,8 +535,8 @@ window.claude = {use: async name => {
 <script>
 (() => {
 'use strict';
-/* RA.d Daily — v1.7.2 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
-const VERSION = '1.7.2';
+/* RA.d Daily — v1.7.3 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
+const VERSION = '1.7.3';
 
 /* ---------- constants ---------- */
 const COLORS = ['ink','news','grey','char','halftone','hatch','outline','rust'];   /* tones & print textures; values live in the CSS (--c-*, --on-*, --b-*) */
@@ -1043,6 +1044,7 @@ function cardHTML(t, T){
       <div class="meta">
         ${prioTag(t.id, canWrite())}
         ${t.kind === 'voluntary' ? '<span class="pill b">optional</span>' : ''}
+        ${one && !todoSection(c0) ? '<span class="pill b">one-off</span>' : ''}
         ${due ? `<span class="pill due ${due.cls}">${esc(due.l)}</span>` : ''}
         ${showAll && t.kind !== 'voluntary' && !one ? `<span class="pill">${(t.days||[]).length===7?'Daily':(t.days||[]).map(i=>DOW[i]).join(' ')||'No days'}</span>` : ''}
         ${t.timer || running()[t.id] ? timerUI(t.id, T) : ''}
@@ -1075,7 +1077,9 @@ function renderQuick(){
       <label class="fld"><span>Section</span><select id="qa-c"></select></label>
       <label class="fld"><span>Due (optional)</span><input type="date" id="qa-d"></label>
       <button class="btn sm" type="submit">Add</button>
-      <button class="qa-x" type="button" data-act="qa-toggle" aria-label="Close quick add" title="Close">×</button></form>`;
+      <button class="qa-x" type="button" data-act="qa-toggle" aria-label="Close quick add" title="Close">×</button>
+      <div class="qa-hint" id="qa-h" aria-live="polite"></div></form>`;
+    $('#qa-c').addEventListener('change', qaHint); $('#qa-d').addEventListener('input', qaHint); $('#qa-d').addEventListener('change', qaHint);
   }
   const sel = $('#qa-c');
   if (document.activeElement !== sel) {
@@ -1085,6 +1089,15 @@ function renderQuick(){
     const opts = cs.map(c => `<option value="${esc(c.id)}">${esc(c.name)}${todoSection(c) ? '' : ' (daily)'}</option>`).join('') + (todo.length ? '' : `<option value="${QA_NEW}">+ New To-do section</option>`);
     if (sel.dataset.sig !== opts + cur) { sel.innerHTML = opts; sel.value = cur; sel.dataset.sig = opts + cur; }
   }
+  qaHint();
+}
+function qaHint(){
+  const h = $('#qa-h'); if (!h) return;
+  const v = $('#qa-c')?.value, c = allCats().find(x => x.id === v), due = $('#qa-d')?.value;
+  h.textContent = !c ? 'Adds a one-off to a new To-do section.'
+    : todoSection(c) ? `Adds a one-off to ${c.name}: it stays until you check it.`
+    : due ? `Adds a one-off to ${c.name} (it has a due date), so it won’t repeat.`
+    : `Adds a daily task to ${c.name}, on the section’s days. Give it a due date to make it a one-off instead.`;
 }
 function quickAdd(){
   if (!canWrite()) return;
@@ -1097,11 +1110,17 @@ function quickAdd(){
     toast('Made a To-do section for one-offs.', 'ok');
   }
   try { localStorage.setItem('rd_qa_cat', cat); } catch(_) {}
-  const tid = uid();
-  const task = {title, cat, days:[], kind:'oneoff', verify:false, color:null, note:'', prio:'med', due, done:null, created:T, archived:null};
+  const tid = uid(), c = allCats().find(x => x.id === cat);
+  // a To-do section, or a due date, makes a one-off; otherwise it joins the section's daily list on the section's days
+  const one = !c || todoSection(c) || !!due;
+  const task = one
+    ? {title, cat, days:[], kind:'oneoff', verify:false, color:null, note:'', prio:'med', due, done:null, created:T, archived:null}
+    : {title, cat, days:(c.days && c.days.length ? c.days : [0,1,2,3,4,5,6]), kind:'required', verify:false, color:null, note:'', prio:'med', created:T, archived:null};
   localTask(tid, task); W('tasks/' + tid, r => r.set(task));
-  saveBoard({order: {...(S.board?.order || {}), [cat]: [tid, ...tasksIn(cat).map(t => t.id).filter(x => x !== tid)]}});
-  inp.value = ''; $('#qa-d').value = ''; inp.focus();
+  const ids = tasksIn(cat).map(t => t.id).filter(x => x !== tid);
+  saveBoard({order: {...(S.board?.order || {}), [cat]: one ? [tid, ...ids] : [...ids, tid]}});
+  if (!one) toast(`Added to ${c.name} as a daily task.`, 'ok');
+  inp.value = ''; $('#qa-d').value = ''; qaHint(); inp.focus();
   schedule();
 }
 document.addEventListener('submit', e => { if (e.target.id === 'qa-f') { e.preventDefault(); quickAdd(); } });
@@ -1134,10 +1153,10 @@ function renderOps(){
     list = list.filter(urgent).sort((a, b) => a.due.localeCompare(b.due)).concat(list.filter(t => !urgent(t)));
     if (!list.length && !showAll) continue;
     shown++;
-    const daily = list.filter(t => !isOneoff(t));
-    const doneN = daily.filter(t => COUNTS(statusOf(T, t.id))).length;
-    const openN = list.filter(oneoffOpen).length + daily.filter(t => scheduledOn(t, T) && !COUNTS(statusOf(T, t.id))).length;
-    const countHTML = (todoSection(c) || !daily.length) ? `${openN}<small> open</small>` : `${doneN}<small>/${daily.length}</small>`;
+    const isDone = t => isOneoff(t) ? !!t.done : COUNTS(statusOf(T, t.id));
+    const doneN = list.filter(isDone).length;                                   // every card shown, one-offs included
+    const openN = list.filter(t => isOneoff(t) ? !t.done : scheduledOn(t, T) && !isDone(t)).length;
+    const countHTML = todoSection(c) ? `${openN}<small> open</small>` : `${doneN}<small>/${list.length}</small>`;
     h += `<div class="col ${txClass(c.color)} ${paused?'paused':''}" style="--k:${col(c.color)};--kb:${bgOf(c.color)};--catk:${col(c.color)};--onk:${onCol(c.color)};--catonk:${onCol(c.color)}"><div class="in">
       <div class="colh"><h3>${esc(c.name)}</h3><span class="ct">${paused ? '<span class="pill vac">Paused</span>' : countHTML}</span></div>
       <ul class="list" data-cat="${esc(c.id)}">${list.map(t => cardHTML(t, T)).join('') || '<li class="empty">Nothing here</li>'}</ul>
