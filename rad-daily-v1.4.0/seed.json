@@ -1,0 +1,394 @@
+{
+ "config/main": {
+  "title": "RA.d Daily",
+  "subtitle": "Today, in print.",
+  "startDate": "__TODAY__",
+  "admins": [],
+  "categories": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "color": "ink",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "vacPause": false
+   },
+   {
+    "id": "hunt",
+    "name": "Job Hunt",
+    "color": "rust",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "vacPause": true
+   },
+   {
+    "id": "studio",
+    "name": "Studio",
+    "color": "halftone",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "vacPause": false
+   },
+   {
+    "id": "home",
+    "name": "Home",
+    "color": "grey",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "vacPause": true
+   },
+   {
+    "id": "recharge",
+    "name": "Recharge",
+    "color": "hatch",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "vacPause": false
+   },
+   {
+    "id": "bonus",
+    "name": "Bonus Round",
+    "color": "outline",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "vacPause": false
+   }
+  ]
+ },
+ "tasks/m1": {
+  "title": "Make the bed",
+  "cat": "morning",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "kind": "required",
+  "verify": false,
+  "color": null,
+  "note": "",
+  "prio": "med",
+  "created": "__TODAY__",
+  "archived": null
+ },
+ "tasks/m2": {
+  "title": "Pick today’s top 3",
+  "cat": "morning",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "kind": "required",
+  "verify": false,
+  "color": null,
+  "note": "Write them down before opening email",
+  "prio": "high",
+  "created": "__TODAY__",
+  "archived": null
+ },
+ "tasks/h1": {
+  "title": "Review today’s shortlist",
+  "cat": "hunt",
+  "days": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "kind": "required",
+  "verify": false,
+  "color": null,
+  "note": "",
+  "prio": "med",
+  "created": "__TODAY__",
+  "archived": null
+ },
+ "tasks/h2": {
+  "title": "Send one application",
+  "cat": "hunt",
+  "days": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "kind": "required",
+  "verify": false,
+  "color": null,
+  "note": "",
+  "prio": "high",
+  "created": "__TODAY__",
+  "archived": null
+ },
+ "tasks/h3": {
+  "title": "Follow up on one lead",
+  "cat": "hunt",
+  "days": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "kind": "required",
+  "verify": false,
+  "color": null,
+  "note": "",
+  "prio": "low",
+  "created": "__TODAY__",
+  "archived": null
+ },
+ "tasks/s1": {
+  "title": "30 minutes on a personal project",
+  "cat": "studio",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "kind": "required",
+  "verify": false,
+  "color": null,
+  "note": "",
+  "prio": "med",
+  "created": "__TODAY__",
+  "archived": null
+ },
+ "tasks/s2": {
+  "title": "Collect references",
+  "cat": "studio",
+  "days": [
+   0,
+   3,
+   6
+  ],
+  "kind": "required",
+  "verify": false,
+  "color": null,
+  "note": "Type, layouts, colour, anything that catches your eye",
+  "prio": "low",
+  "created": "__TODAY__",
+  "archived": null
+ },
+ "tasks/o1": {
+  "title": "Dishes done",
+  "cat": "home",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "kind": "required",
+  "verify": false,
+  "color": null,
+  "note": "",
+  "prio": "med",
+  "created": "__TODAY__",
+  "archived": null
+ },
+ "tasks/o2": {
+  "title": "Tidy one surface",
+  "cat": "home",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "kind": "required",
+  "verify": false,
+  "color": null,
+  "note": "",
+  "prio": "low",
+  "created": "__TODAY__",
+  "archived": null
+ },
+ "tasks/o3": {
+  "title": "Laundry",
+  "cat": "home",
+  "days": [
+   0,
+   3
+  ],
+  "kind": "required",
+  "verify": false,
+  "color": null,
+  "note": "",
+  "prio": "med",
+  "created": "__TODAY__",
+  "archived": null
+ },
+ "tasks/r1": {
+  "title": "Get outside",
+  "cat": "recharge",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "kind": "required",
+  "verify": false,
+  "color": null,
+  "note": "",
+  "prio": "med",
+  "created": "__TODAY__",
+  "archived": null
+ },
+ "tasks/r2": {
+  "title": "Move for 20 minutes",
+  "cat": "recharge",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "kind": "required",
+  "verify": false,
+  "color": null,
+  "note": "",
+  "prio": "med",
+  "created": "__TODAY__",
+  "archived": null
+ },
+ "tasks/b1": {
+  "title": "Learn something new",
+  "cat": "bonus",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "kind": "voluntary",
+  "verify": false,
+  "color": null,
+  "note": "",
+  "prio": "low",
+  "created": "__TODAY__",
+  "archived": null
+ },
+ "tasks/b2": {
+  "title": "Reach out to someone",
+  "cat": "bonus",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "kind": "voluntary",
+  "verify": false,
+  "color": null,
+  "note": "A friend, an old colleague, a new contact",
+  "prio": "low",
+  "created": "__TODAY__",
+  "archived": null
+ },
+ "board/main": {
+  "order": {
+   "morning": [
+    "m1",
+    "m2"
+   ],
+   "hunt": [
+    "h1",
+    "h2",
+    "h3"
+   ],
+   "studio": [
+    "s1",
+    "s2"
+   ],
+   "home": [
+    "o1",
+    "o2",
+    "o3"
+   ],
+   "recharge": [
+    "r1",
+    "r2"
+   ],
+   "bonus": [
+    "b1",
+    "b2"
+   ]
+  },
+  "prio": {}
+ }
+}
