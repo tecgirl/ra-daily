@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- RA.d Daily v1.7.3 (based on Daily Checklist v2.4.5) -->
+<!-- RA.d Daily v1.7.4 (based on Daily Checklist v2.4.5) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -23,7 +23,7 @@ window.RD_THEME();
 <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@900&family=Courier+Prime:ital@1&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <style>
-/* ===== RA.d Daily v1.7.3 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
+/* ===== RA.d Daily v1.7.4 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
 :root{
   color-scheme:dark;
   --f:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;            /* body + italics */
@@ -90,12 +90,10 @@ a{color:var(--t-blue)}
 .sys i{width:6px;height:6px;background:var(--ink);display:inline-block;border-radius:50%}
 .sys i.off{background:var(--rust)}
 .brand h1{margin:0;font-family:'Chivo Mono','Martian Mono',ui-monospace,monospace;font-weight:900;font-size:clamp(54px,11.5vw,160px);line-height:.86;letter-spacing:0;color:var(--ink);overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.3em;text-transform:none}
-.brand h1 .w{display:inline-block}
+.brand h1 .w{display:inline-block;white-space:nowrap}   /* kerning spans must never let a word break */
 /* a printed head and a typed byline: odd words in a light typewriter italic */
 .brand h1 .w1,.brand h1 .w3{font-family:'Courier Prime',ui-monospace,monospace;font-weight:400;font-style:italic;letter-spacing:-.04em;font-size:1.1em}
 .brand h1 .dot,.brand h1 .ap{color:var(--rust)}
-.brand h1 .w0 .ap,.brand h1 .w2 .ap{margin:0 -.17em 0 -.13em}    /* a monospace apostrophe gets a full cell; tuck it in */
-.brand h1 .w1 .ap,.brand h1 .w3 .ap{margin:0 -.2em 0 -.16em}
 .mast-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .brand .sub{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;line-height:1.3;color:var(--dim);max-width:46ch}
 .mast-v{position:absolute;right:0;top:40px;writing-mode:vertical-rl;font-family:var(--fm);font-weight:200;font-stretch:75%;font-size:12px;letter-spacing:.16em;white-space:nowrap;color:var(--dim)}
@@ -535,8 +533,8 @@ window.claude = {use: async name => {
 <script>
 (() => {
 'use strict';
-/* RA.d Daily — v1.7.3 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
-const VERSION = '1.7.3';
+/* RA.d Daily — v1.7.4 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
+const VERSION = '1.7.4';
 
 /* ---------- constants ---------- */
 const COLORS = ['ink','news','grey','char','halftone','hatch','outline','rust'];   /* tones & print textures; values live in the CSS (--c-*, --on-*, --b-*) */
@@ -932,11 +930,25 @@ function renderInner(){
 }
 function dayOfYear(k){ const d = parseD(k); return Math.round((d - new Date(d.getFullYear(), 0, 1)) / 864e5) + 1; }
 let lastTitle = null;
+/* Monospace faces give every letter the same width, so at masthead size narrow letters (i, l, t, r, f, 1, punctuation)
+   sit in wide empty slots. These are each glyph's extra side-space (em, left/right) beyond the space beside n/o/h/u,
+   For Chivo Mono Black (h) it's measured to the outer edges (its slab serifs fill the cell, so tighter would collide);
+   for Courier Prime Italic (c) it blends stem space at x-height with the outer edges. The masthead pulls it in. */
+const KERN = {"h":{"c":[0.0,0.02],"d":[0.0,0.019],"f":[0.034,0.019],"h":[0.01,0.017],"i":[0.032,0.0],"j":[0.032,0.132],"l":[0.011,0.013],"n":[0.01,0.017],"q":[0.0,0.019],"s":[0.001,0.01],"z":[0.03,0.039],"E":[0.016,0.01],"F":[0.016,0.019],"I":[0.009,0.018],"J":[0.016,0.024],"L":[0.026,0.014],"1":[0.024,0.003],"7":[0.015,0.0],".":[0.16,0.169],",":[0.158,0.166],":":[0.16,0.169],";":[0.158,0.166],"!":[0.137,0.146],"'":[0.179,0.187],"’":[0.158,0.166],"-":[0.129,0.138]},"c":{"'":[0.199,0.135],"?":[0.124,0.109],"v":[0.031,0.033],"D":[0.014,0.0],"C":[0.0,0.209],"T":[0.096,0.098],"Z":[0.062,0.002],"c":[0.0,0.207],"f":[0.079,0.112],"y":[0.039,0.038],"t":[0.053,0.145],"4":[0.021,0.054],"x":[0.053,0.055],"7":[0.142,0.073],"J":[0.0,0.039],"K":[0.014,0.039],"E":[0.01,0.056],"S":[0.025,0.003],"9":[0.087,0.012],"2":[0.095,0.044],"&":[0.0,0.034],"P":[0.027,0.038],"1":[0.111,0.107],"8":[0.013,0.021],"r":[0.045,0.139],"I":[0.094,0.098],"L":[0.027,0.0],"j":[0.156,0.043],"F":[0.019,0.058],"X":[0.056,0.058],"A":[0.01,0.016],"V":[0.043,0.045],"Y":[0.092,0.098],"l":[0.093,0.129],";":[0.114,0.124],"3":[0.166,0.025],"R":[0.016,0.031],".":[0.113,0.158],":":[0.134,0.135],"k":[0.023,0.058],"’":[0.149,0.152],"i":[0.094,0.119],"!":[0.15,0.137],"5":[0.173,0.018],",":[0.082,0.156],"B":[0.016,0.0],"z":[0.04,0.04]}}, KERN_K = 0.9;
+function kernWord(w, face){
+  const tb = KERN[face] || {};
+  return [...w].map(ch => {
+    const c = ch === "'" ? '’' : ch, k = tb[c];
+    const cls = c === '’' ? 'ap' : c === '.' ? 'dot' : '';
+    const st = k ? ` style="margin:0 ${(-k[1] * KERN_K).toFixed(3)}em 0 ${(-k[0] * KERN_K).toFixed(3)}em"` : '';
+    return (cls || st) ? `<span${cls ? ` class="${cls}"` : ''}${st}>${esc(c)}</span>` : esc(c);
+  }).join('');
+}
 function renderHeader(){
   const t = S.cfg?.title?.trim() || 'RA.d Daily';
   if (t !== lastTitle) {   // each word gets its own face: bold grotesk, serif italic, outlined display, slab
     lastTitle = t;
-    $('#title').innerHTML = t.split(/\s+/).map((w, i) => `<span class="w w${i % 4}">${esc(w).replace(/\./g, '<span class="dot">.</span>').replace(/&#39;|’/g, '<span class="ap">’</span>')}</span>`).join(' ');
+    $('#title').innerHTML = t.split(/\s+/).map((w, i) => `<span class="w w${i % 4}">${kernWord(w, i % 2 ? 'c' : 'h')}</span>`).join(' ');
     $('#title').setAttribute('aria-label', t);
   }
   $('#subtitle').textContent = S.cfg?.subtitle ?? 'Today, in print.';
