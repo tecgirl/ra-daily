@@ -1,4 +1,4 @@
-# RA.d Daily v1.7.7 (self-hosted)
+# RA.d Daily v1.7.8 (self-hosted)
 
 A personal daily checklist with colour-coded sections, priorities (High / Med / Low), drag-to-rank, vacation mode and a History tab. It's styled after the darker 90s Ray Gun spreads, like newsprint on black: hairline rules, newspaper-style columns, and contrast that comes from type size and weight rather than boxes and shadows. Sections are told apart by tone and print texture (ink, newsprint, grey, charcoal, halftone, hatch, outline), with faded rust as the only colour. It's set entirely in monospace fonts, with a light Day version and a dark Night version.
 

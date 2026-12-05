@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- RA.d Daily v1.7.7 (based on Daily Checklist v2.4.5) -->
+<!-- RA.d Daily v1.7.8 (based on Daily Checklist v2.4.5) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -34,7 +34,7 @@ window.RD_THEME();
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-regular.woff2?v=1.7.6') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-italic.woff2?v=1.7.6') format('woff2');font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-medium.woff2?v=1.7.6') format('woff2');font-weight:500;font-style:normal;font-display:swap}
-/* ===== RA.d Daily v1.7.7 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
+/* ===== RA.d Daily v1.7.8 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
 :root{
   color-scheme:dark;
   --f:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;            /* body + italics */
@@ -224,7 +224,9 @@ button.prio:hover{border-color:var(--ink);color:var(--ink)}
 .qa .qa-t{flex:1 1 260px;min-width:0}
 #qa-t{font-size:15px;border:0;border-bottom:1px solid var(--dim2);padding:9px 2px 8px;background:transparent}
 #qa-t:focus{border-bottom-color:var(--ink);box-shadow:none}
-.qa .fld{gap:4px}
+.qa .fld{gap:4px;min-width:0}
+.qa input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;box-sizing:border-box;min-height:36px;text-align:left}
+.qa input[type=date]::-webkit-date-and-time-value{text-align:left}
 .qa select,.qa input[type=date]{width:auto}
 .qa select{max-width:190px}
 .qa .btn{align-self:flex-end;padding:9px 16px}
@@ -239,9 +241,10 @@ button.prio:hover{border-color:var(--ink);color:var(--ink)}
 @media (max-width:560px){
   .qa .qa-t{flex-basis:100%}
   .qa .fld{flex:1 1 40%}
-  .qa select,.qa input[type=date]{width:100%;max-width:none}
-  .qa .btn{flex:1 1 auto}
-  .qa-x{flex:none}
+  .qa #qa-dw{flex:1 1 100%}
+  .qa select,.qa input[type=date]{width:100%;max-width:100%}
+  .qa .btn{flex:1 1 auto;min-height:40px}
+  .qa-x{flex:none;width:40px;height:40px}
 }
 
 /* timers */
@@ -546,8 +549,8 @@ window.claude = {use: async name => {
 <script>
 (() => {
 'use strict';
-/* RA.d Daily — v1.7.7 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
-const VERSION = '1.7.7';
+/* RA.d Daily — v1.7.8 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
+const VERSION = '1.7.8';
 
 /* ---------- constants ---------- */
 const COLORS = ['ink','news','grey','char','halftone','hatch','outline','rust'];   /* tones & print textures; values live in the CSS (--c-*, --on-*, --b-*) */
