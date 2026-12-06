@@ -27,15 +27,6 @@ Logged time shows in the Today block ("Logged today" with each task's minutes), 
 - **Admin**: you. You create this account on the first visit. You're the only account that can check things off or change tasks, sections and settings.
 - **Viewers**: see the checklist and history live, but can't change anything. Add them under **Admin → Viewers**.
 
-## Deploying on GoDaddy Airo (same as the Race app)
-
-1. Upload/deploy the folder as a Node.js app. The start command is `node server.js`.
-2. Data goes into Airo's **Private Storage** (`/private`) automatically, so it survives redeploys.
-3. On first visit, create your Admin account.
-4. **Before every later redeploy:** check that File Manager → Private Storage shows `db.json` and `users.json`.
-
-This is a separate app with its own data. Deploy it as its own Airo site on your own domain, not over the top of Race's.
-
 ## Other ways to run it
 
 Docker:
