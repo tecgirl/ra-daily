@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* RA.d Daily v1.7.8 — self-hosted server (based on Daily Checklist v2.4.5). Zero dependencies (Node 18+).
+/* RA.d Daily v1.7.9 — self-hosted server (based on Daily Checklist v2.4.5). Zero dependencies (Node 18+).
  *   node server.js                         start the server
  *   node server.js reset-password <name> <new-password>
  */
@@ -175,6 +175,12 @@ function body(req) {
   });
 }
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.woff': 'font/woff', '.txt': 'text/plain; charset=utf-8' };
+/* print the saved masthead + sun location into the page, so the splash shows the live title before any data loads */
+function withMast(buf) {
+  const c = docs['config/main'] || {};
+  const m = JSON.stringify({ title: c.title || '', subtitle: c.subtitle ?? null, geo: c.geo || null }).replace(/</g, '\\u003c');
+  return Buffer.from(buf.toString('utf8').replace('<!--RD_MAST-->', `<script>window.RD_MAST=${m};</script>`));
+}
 function serveStatic(req, res) {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (p === '/') p = '/index.html';
@@ -185,10 +191,10 @@ function serveStatic(req, res) {
       const ext = path.extname(p);
       if (ext && ext !== '.html') { res.writeHead(404, { 'Content-Type': 'text/plain' }); return res.end('Not found'); }   // a missing asset is a 404, not the app page
       // SPA fallback
-      return fs.readFile(path.join(PUB, 'index.html'), (e2, d2) => { if (e2) { res.writeHead(404); return res.end('Not found'); } res.writeHead(200, { 'Content-Type': MIME['.html'] }); res.end(d2); });
+      return fs.readFile(path.join(PUB, 'index.html'), (e2, d2) => { if (e2) { res.writeHead(404); return res.end('Not found'); } res.writeHead(200, { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-cache' }); res.end(withMast(d2)); });
     }
     res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': path.extname(file) === '.html' ? 'no-cache' : /\.(woff2?)$/.test(file) ? 'public, max-age=604800' : 'public, max-age=3600', ...(/\.(woff2?)$/.test(file) ? {'Access-Control-Allow-Origin': '*'} : {}) });
-    res.end(data);
+    res.end(path.extname(file) === '.html' ? withMast(data) : data);
   });
 }
 
@@ -319,4 +325,4 @@ const server = http.createServer(async (req, res) => {
 backup(); setInterval(backup, 6 * 3600e3);
 const shutdown = () => { try { if (dbTimer) flushDb(); } catch { } process.exit(0); };
 process.on('SIGINT', shutdown); process.on('SIGTERM', shutdown);
-server.listen(PORT, HOST, () => console.log(`RA.d Daily v1.7.8 running on http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}  (data: ${DATA})`));
+server.listen(PORT, HOST, () => console.log(`RA.d Daily v1.7.9 running on http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}  (data: ${DATA})`));

@@ -1,4 +1,4 @@
-# RA.d Daily v1.7.8 (self-hosted)
+# RA.d Daily v1.7.9 (self-hosted)
 
 A personal daily checklist with colour-coded sections, priorities (High / Med / Low), drag-to-rank, vacation mode and a History tab. It's styled after the darker 90s Ray Gun spreads, like newsprint on black: hairline rules, newspaper-style columns, and contrast that comes from type size and weight rather than boxes and shadows. Sections are told apart by tone and print texture (ink, newsprint, grey, charcoal, halftone, hatch, outline), with faded rust as the only colour. It's set entirely in monospace fonts, with a light Day version and a dark Night version.
 
@@ -76,7 +76,7 @@ To start over, stop the server and delete `db.json`. It re-seeds the starter sec
 ## Changing the look
 
 - **Title and subtitle:** Admin → Settings → Masthead. Title words alternate a heavy headline face (Chivo Mono) and a typewriter italic (Courier Prime), in exactly the case you type. Apostrophes and full stops print in rust. Because both faces are monospace (no built-in kerning), the masthead tightens narrow letters like i, l, t, r and punctuation by their measured extra side-space so words read evenly.
-- **Day / Night:** the button in the header cycles **Auto → Day → Night**. Day is a light newsprint page with dark ink (warm grey, not bright white); Night is near-black with everything a step dimmer. Auto switches to Day at 7am and to Night at 7pm on the device's own clock. Each device remembers its own choice.
+- **Day / Night:** the button in the header cycles **Auto → Day → Night**. Day is a light newsprint page with dark ink (warm grey, not bright white); Night is near-black with everything a step dimmer. Auto switches to Day at sunrise and to Night at sunset for the location in **Admin › Settings › Auto theme** (type a latitude/longitude or tap *Use this device's location*; it defaults to Larkspur, CA). Times are worked out in the browser, no weather service needed. Each device remembers its own choice.
 - **Icons:** `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-512.png`. Replace them at the same names to rebrand. The home-screen name (“Robin’s Daily”) is in `public/site.webmanifest` and the `apple-mobile-web-app-title` line of `public/index.html`.
 - **Fonts and the drag library are bundled** (`public/fonts/`, `public/vendor/`). The app makes no outside requests, so Safari privacy settings, content blockers, Private Relay or Brave Shields can't strip the typography, and it works offline. Font licences are in `public/fonts/LICENSE.txt`.
 - If a browser blocks scripts for the site (e.g. Brave Shields → *Block scripts*), the page shows a message explaining how to allow them.

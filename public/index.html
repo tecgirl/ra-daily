@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- RA.d Daily v1.7.8 (based on Daily Checklist v2.4.5) -->
+<!-- RA.d Daily v1.7.9 (based on Daily Checklist v2.4.5) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -7,10 +7,23 @@
 <title>Robin’s Daily</title>
 <meta name="theme-color" content="#d9d4c7">
 <meta name="color-scheme" content="light dark">
+<!--RD_MAST-->
 <script>
-/* Day / Night: both dark. "auto" follows the device clock (Day 7am–7pm). */
+/* Day / Night. "auto" switches at local sunrise and sunset (NOAA/suncalc formula) for the location set in Admin › Settings.
+   The server prints the saved masthead + location into the page (RD_MAST), so the splash matches the live app from the first frame. */
+(function(){var M={};try{M=JSON.parse(localStorage.getItem('rd_mast')||'{}')||{};}catch(_){}
+var S=window.RD_MAST||{};window.RD_MAST={title:S.title||M.title||'',subtitle:S.subtitle!=null?S.subtitle:(M.subtitle!=null?M.subtitle:null),geo:S.geo||M.geo||null};})();
+window.RD_GEO_DEFAULT={lat:37.934,lon:-122.535,place:'Larkspur, CA'};
+window.RD_SUN=function(day,lat,lon){var r=Math.PI/180,D=864e5,J2=2451545,e=r*23.4397,J0=.0009,
+d=new Date(day.getFullYear(),day.getMonth(),day.getDate(),12)/D-.5+2440588-J2,lw=r*-lon,ph=r*lat,n=Math.round(d-J0-lw/(2*Math.PI)),
+tr=function(Ht){return J0+(Ht+lw)/(2*Math.PI)+n;},ds=tr(0),M=r*(357.5291+.98560028*ds),
+L=M+r*(1.9148*Math.sin(M)+.02*Math.sin(2*M)+.0003*Math.sin(3*M))+r*102.9372+Math.PI,dec=Math.asin(Math.sin(e)*Math.sin(L)),
+jn=J2+ds+.0053*Math.sin(M)-.0069*Math.sin(2*L),c=(Math.sin(-.833*r)-Math.sin(ph)*Math.sin(dec))/(Math.cos(ph)*Math.cos(dec));
+if(!(c>=-1&&c<=1))return null;var js=J2+tr(Math.acos(c))+.0053*Math.sin(M)-.0069*Math.sin(2*L),f=function(j){return new Date((j+.5-2440588)*D);};
+return{rise:f(jn-(js-jn)),set:f(js)};};
 window.RD_THEME=function(){var p='auto';try{p=localStorage.getItem('rd_theme')||'auto';}catch(_){}
-var h=new Date().getHours(),t=p==='day'||p==='night'?p:(h>=7&&h<19?'day':'night');
+var now=new Date(),g=window.RD_GEO||window.RD_MAST.geo||window.RD_GEO_DEFAULT,s=null;try{s=window.RD_SUN(now,+g.lat,+g.lon);}catch(_){}
+var h=now.getHours(),day=s?(now>=s.rise&&now<s.set):(h>=7&&h<19),t=p==='day'||p==='night'?p:(day?'day':'night');
 document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='day'?'#d9d4c7':'#0f0f0e';return p;};
 window.RD_THEME();
 </script>
@@ -34,7 +47,7 @@ window.RD_THEME();
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-regular.woff2?v=1.7.6') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-italic.woff2?v=1.7.6') format('woff2');font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-medium.woff2?v=1.7.6') format('woff2');font-weight:500;font-style:normal;font-display:swap}
-/* ===== RA.d Daily v1.7.8 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
+/* ===== RA.d Daily v1.7.9 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
 :root{
   color-scheme:dark;
   --f:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;            /* body + italics */
@@ -549,8 +562,8 @@ window.claude = {use: async name => {
 <script>
 (() => {
 'use strict';
-/* RA.d Daily — v1.7.8 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
-const VERSION = '1.7.8';
+/* RA.d Daily — v1.7.9 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
+const VERSION = '1.7.9';
 
 /* ---------- constants ---------- */
 const COLORS = ['ink','news','grey','char','halftone','hatch','outline','rust'];   /* tones & print textures; values live in the CSS (--c-*, --on-*, --b-*) */
@@ -961,26 +974,32 @@ function kernWord(w, face){
   }).join('');
 }
 function renderHeader(){
-  const t = S.cfg?.title?.trim() || 'RA.d Daily';
+  const pre = window.RD_MAST || {};
+  if (S.cfg) {   // remember the live masthead + location so the next splash (and Auto theme) match before data loads
+    const m = {title:S.cfg.title || '', subtitle:S.cfg.subtitle ?? null, geo:S.cfg.geo || null};
+    window.RD_MAST = m; window.RD_GEO = m.geo || null;
+    try { const j = JSON.stringify(m); if (localStorage.getItem('rd_mast') !== j) localStorage.setItem('rd_mast', j); } catch(_) {}
+  }
+  const t = (S.cfg ? S.cfg.title : pre.title)?.trim() || 'RA.d Daily';
   if (t !== lastTitle) {   // each word gets its own face: bold grotesk, serif italic, outlined display, slab
     lastTitle = t;
     $('#title').innerHTML = t.split(/\s+/).map((w, i) => `<span class="w w${i % 4}">${kernWord(w, i % 2 ? 'c' : 'h')}</span>`).join(' ');
     $('#title').setAttribute('aria-label', t);
   }
-  $('#subtitle').textContent = S.cfg?.subtitle ?? 'Today, in print.';
+  $('#subtitle').textContent = (S.cfg ? S.cfg.subtitle : pre.subtitle) ?? 'Today, in print.';
   document.title = t;
   const T = today(), d = parseD(T);
   $('#issue').textContent = `Vol. ${String(d.getFullYear()).slice(2)} — No. ${dayOfYear(T)}`;
   $('#vdate').textContent = d.toLocaleDateString(undefined, {weekday:'long', day:'numeric', month:'short'}).toLowerCase();
   $('#bgnum').textContent = d.getDate();
   const online = S.db && !S.err && !S.stale;
-  $('#dot').className = online ? '' : 'off';
-  $('#sysline').textContent = !S.db ? 'Offline' : (S.stale ? 'Slow connection' : (online ? 'Live' : 'Connection error'));
+  $('#dot').className = online || !S.booted ? '' : 'off';
+  $('#sysline').textContent = !S.booted ? 'Connecting' : !S.db ? 'Offline' : (S.stale ? 'Slow connection' : (online ? 'Live' : 'Connection error'));
   let h = '';
   if (S.booted && S.cfg) {
     h += `<span class="who">${esc(S.myName || '')} / <b>${esc(ROLE_LABEL[S.role] || 'Viewer')}</b></span>`;
     const tp = themePref(), tl = {auto:'Auto', day:'Day', night:'Night'}[tp];
-    h += `<button class="btn ghost sm" data-act="theme" title="Day / Night (Auto follows the clock)" aria-label="Theme: ${tl}. Tap to change.">${tp === 'auto' ? 'Auto · ' + (document.documentElement.dataset.theme === 'day' ? 'Day' : 'Night') : tl}</button>`;
+    h += `<button class="btn ghost sm" data-act="theme" title="Day / Night (Auto follows sunrise and sunset)" aria-label="Theme: ${tl}. Tap to change.">${tp === 'auto' ? 'Auto · ' + (document.documentElement.dataset.theme === 'day' ? 'Day' : 'Night') : tl}</button>`;
     h += `<button class="btn ghost sm r" data-act="logout">Log out</button>`;
   }
   $('#topr').innerHTML = h;
@@ -1402,11 +1421,26 @@ function adSettings(){
     <label class="fld"><span>Title</span><input type="text" data-sf="title" value="${esc(c.title||'')}" placeholder="RA.d Daily"></label>
     <label class="fld"><span>Subtitle</span><input type="text" data-sf="subtitle" value="${esc(c.subtitle||'')}" placeholder="Today, in print."></label>
   </div><p class="hint">Title words alternate a heavy headline face and a typewriter italic, in the case you type. Apostrophes and full stops print in rust. Checkmarks reset at midnight on each device's own clock.</p></div></div>
+  ${sunPanel()}
   ${vacationPanel()}
   <div class="panel" style="--k:var(--c-blue)"><div class="in"><h4 class="mk">Backup</h4>
     <p class="hint" style="margin:0 0 10px">The server also keeps a daily copy in its backups folder.</p>
     <a class="btn ghost sm" href="/api/export" download>Download backup (.json)</a></div></div>
   <p class="hint">v${VERSION}</p>`;
+}
+function geoNow(){ const g = S.cfg?.geo; return g && isFinite(+g.lat) && isFinite(+g.lon) && g.lat !== '' && g.lon !== '' ? g : null; }
+function sunPanel(){
+  const g = geoNow(), use = g || window.RD_GEO_DEFAULT, s = window.RD_SUN(new Date(), +use.lat, +use.lon);
+  const tm = d => d.toLocaleTimeString(undefined, {hour:'numeric', minute:'2-digit'});
+  const where = g ? (g.place ? esc(g.place) : `${(+g.lat).toFixed(3)}, ${(+g.lon).toFixed(3)}`) : `${esc(use.place)} (default)`;
+  return `<div class="panel"><div class="in"><h4 class="mk">Auto theme · sunrise &amp; sunset</h4>
+    <p class="hint" style="margin:0 0 10px">On Auto, Day starts at sunrise and Night at sunset for this location. <span class="sun-now">Today at ${where}: <b>sunrise ${s ? tm(s.rise) : '—'}</b>, <b>sunset ${s ? tm(s.set) : '—'}</b>.</span></p>
+    <div class="grid2"><label class="fld"><span>Latitude</span><input type="number" step="0.001" min="-90" max="90" data-geo="lat" value="${g ? esc(String(g.lat)) : ''}" placeholder="${use.lat}"></label>
+    <label class="fld"><span>Longitude</span><input type="number" step="0.001" min="-180" max="180" data-geo="lon" value="${g ? esc(String(g.lon)) : ''}" placeholder="${use.lon}"></label></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn ghost sm" data-act="geo-here">Use this device’s location</button>${g ? '<button class="btn ghost sm" data-act="geo-clear">Reset to default</button>' : ''}</div></div></div>`;
+}
+function setGeo(g){
+  patch('config/main', {geo:g}, 0); window.RD_GEO = g; window.RD_THEME && window.RD_THEME(); schedule();
 }
 function seenLabel(ms){
   if (!ms) return 'never';
@@ -1473,6 +1507,13 @@ document.addEventListener('click', async e => {
     case 'tlogdel': if (canWrite() && await confirmBox({title:'Delete time entry?', body:'This removes it from History and Trends.', ok:'Delete', danger:true})) delLog(b.dataset.d, id); return;
     case 'prio': if (!canWrite()) return; setPrio(id, PRIO_CYCLE[prioOf(id)]); return;
     case 'theme': cycleTheme(); break;
+    case 'geo-clear': if (canWrite()) setGeo(null); return;
+    case 'geo-here':
+      if (!canWrite()) return;
+      if (!navigator.geolocation) { toast('This browser can’t share its location. Type the numbers in instead.', 'err'); return; }
+      navigator.geolocation.getCurrentPosition(p => { setGeo({lat:+p.coords.latitude.toFixed(3), lon:+p.coords.longitude.toFixed(3), place:''}); toast('Auto theme now follows the sun where you are.', 'ok'); },
+        () => toast('Location wasn’t shared. You can type the latitude and longitude instead.', 'err'), {timeout:15000, maximumAge:3600e3});
+      return;
     case 'hmode': histMode = v === 'days' ? 'days' : 'trends'; try { localStorage.setItem('cl_hist', histMode); } catch(_) {} break;
     case 'trange': trendRange = +v || 28; break;
     case 'vac-clear': patch('config/main', {vacation: {...vacation(), until:''}}, 0); break;
@@ -1578,6 +1619,18 @@ function onField(e){
   const cr = t.closest('[data-cat]');
   if (cr && t.dataset.cf) { patch('config/main', {categories:cats().map(c => c.id === cr.dataset.cat ? {...c, [t.dataset.cf]: t.value} : c)}, 500); return; }
   if (t.dataset.sf) patch('config/main', {[t.dataset.sf]: t.value}, 500);
+  if (t.dataset.geo) {
+    // read both boxes together (an empty box falls back to what's saved, then the default)
+    const box = k => { const el = document.querySelector(`[data-geo=${k}]`), v = (el?.value || '').trim(); return v === '' ? NaN : +v; };
+    const base = geoNow() || window.RD_GEO_DEFAULT;
+    let lat = box('lat'), lon = box('lon');
+    if (!isFinite(lat)) lat = +base.lat; if (!isFinite(lon)) lon = +base.lon;
+    if (Math.abs(lat) > 90 || Math.abs(lon) > 180) return;
+    const cur = {lat, lon, place:''};
+    patch('config/main', {geo:cur}, 600); window.RD_GEO = cur; window.RD_THEME && window.RD_THEME();
+    const h = t.closest('.panel')?.querySelector('.sun-now'), sn = window.RD_SUN(new Date(), lat, lon), tm = d => d.toLocaleTimeString(undefined, {hour:'numeric', minute:'2-digit'});
+    if (h) h.innerHTML = `Today at ${lat.toFixed(3)}, ${lon.toFixed(3)}: <b>sunrise ${sn ? tm(sn.rise) : '—'}</b>, <b>sunset ${sn ? tm(sn.set) : '—'}</b>.`;
+  }
 }
 document.addEventListener('input', e => { if (e.target.type !== 'checkbox' && e.target.type !== 'date' && e.target.tagName !== 'SELECT') onField(e); });
 document.addEventListener('change', e => { if (e.target.type === 'date') onField(e); });
