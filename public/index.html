@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- RA.d Daily v1.8.0 (based on Daily Checklist v2.4.5) -->
+<!-- RA.d Daily v1.8.1 (based on Daily Checklist v2.4.5) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -47,7 +47,7 @@ window.RD_THEME();
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-regular.woff2?v=1.7.6') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-italic.woff2?v=1.7.6') format('woff2');font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-medium.woff2?v=1.7.6') format('woff2');font-weight:500;font-style:normal;font-display:swap}
-/* ===== RA.d Daily v1.8.0 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
+/* ===== RA.d Daily v1.8.1 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
 :root{
   color-scheme:dark;
   --f:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;            /* body + italics */
@@ -563,8 +563,8 @@ window.claude = {use: async name => {
 <script>
 (() => {
 'use strict';
-/* RA.d Daily — v1.8.0 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
-const VERSION = '1.8.0';
+/* RA.d Daily — v1.8.1 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
+const VERSION = '1.8.1';
 
 /* ---------- constants ---------- */
 const COLORS = ['ink','news','grey','char','halftone','hatch','outline','rust'];   /* tones & print textures; values live in the CSS (--c-*, --on-*, --b-*) */
@@ -1019,7 +1019,7 @@ function renderHeader(){
     h += `<span class="who">${esc(S.myName || '')} / <b>${esc(ROLE_LABEL[S.role] || 'Viewer')}</b></span>`;
     const tp = themePref(), tl = {auto:'Auto', day:'Day', night:'Night'}[tp];
     h += `<button class="btn ghost sm" data-act="theme" title="Day / Night (Auto follows sunrise and sunset)" aria-label="Theme: ${tl}. Tap to change.">${tp === 'auto' ? 'Auto · ' + (document.documentElement.dataset.theme === 'day' ? 'Day' : 'Night') : tl}</button>`;
-    if (canWrite()) { const rz = rizzoOn(); h += `<button class="btn ghost sm rz ${rz ? 'lit' : ''}" data-act="rizzo" aria-pressed="${rz}" title="Rizzo mode pauses the sections you picked in Admin › Settings">${rz ? 'Rizzo · On' : 'Rizzo · Off'}</button>`; }
+    if (canWrite()) { const rz = rizzoOn(); h += `<button class="btn ghost sm rz ${rz ? 'lit' : ''}" data-act="rizzo" aria-pressed="${rz}" aria-label="Rizzo mode ${rz ? 'on' : 'off'}" title="Rizzo mode ${rz ? 'on' : 'off'}: pauses the sections picked in Admin › Settings">Rizzo</button>`; }
     h += `<button class="btn ghost sm r" data-act="logout">Log out</button>`;
   }
   $('#topr').innerHTML = h;
