@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- RA.d Daily v1.7.9 (based on Daily Checklist v2.4.5) -->
+<!-- RA.d Daily v1.8.0 (based on Daily Checklist v2.4.5) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -47,7 +47,7 @@ window.RD_THEME();
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-regular.woff2?v=1.7.6') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-italic.woff2?v=1.7.6') format('woff2');font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-medium.woff2?v=1.7.6') format('woff2');font-weight:500;font-style:normal;font-display:swap}
-/* ===== RA.d Daily v1.7.9 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
+/* ===== RA.d Daily v1.8.0 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
 :root{
   color-scheme:dark;
   --f:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;            /* body + italics */
@@ -139,6 +139,7 @@ a{color:var(--t-blue)}
 .btn.ghost.r{border-color:var(--line);color:var(--dim)}
 .btn.ghost.r:hover{border-color:var(--rust);color:var(--ink)}
 .btn.ghost.y{border-color:var(--ink)}
+.btn.ghost.lit{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .btn.sm{padding:6px 10px;font-size:10px}
 .btn.xs{padding:4px 8px;font-size:9.5px;letter-spacing:.1em}
 
@@ -562,8 +563,8 @@ window.claude = {use: async name => {
 <script>
 (() => {
 'use strict';
-/* RA.d Daily — v1.7.9 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
-const VERSION = '1.7.9';
+/* RA.d Daily — v1.8.0 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
+const VERSION = '1.8.0';
 
 /* ---------- constants ---------- */
 const COLORS = ['ink','news','grey','char','halftone','hatch','outline','rust'];   /* tones & print textures; values live in the CSS (--c-*, --on-*, --b-*) */
@@ -749,7 +750,25 @@ function closeVacation(v){
   if (end >= v.since) v.history = [...(v.history || []), {from:v.since, to:end}].slice(-50);
   return v;
 }
-function catPaused(c, d){ return vacationOn(d) && !!c.vacPause; }
+/* Rizzo mode: a plain on/off switch in the header (no end date) for days away from home that aren't a holiday.
+   It pauses its own set of sections; like vacation, switching it off makes today a normal day again. */
+function rizzo(){ const v = cfgVal('rizzo'); return v && typeof v === 'object' ? v : {on:false}; }
+function rizzoOn(d){
+  const v = rizzo(); d = d || today();
+  if (v.on && (!v.since || d >= v.since)) return true;
+  return d < today() && (v.history || []).some(p => d >= p.from && d <= p.to);
+}
+function setRizzo(on){
+  if (!canWrite()) return;
+  const v = {...rizzo()}, T = today();
+  if (on === v.on) return;
+  if (on) { v.on = true; v.since = T; }
+  else { if (v.since) { const end = addDays(T, -1); if (end >= v.since) v.history = [...(v.history || []), {from:v.since, to:end}].slice(-100); } v.on = false; v.since = ''; }
+  patch('config/main', {rizzo: v}, 0); setTimeout(schedule, 50);
+  const n = cats().filter(c => c.rizzoPause).length;
+  toast(on ? (n ? `Rizzo mode on: ${n} section${n === 1 ? '' : 's'} paused.` : 'Rizzo mode on. Pick which sections to pause in Admin › Settings.') : 'Rizzo mode off. Everything is back on the list.', 'ok');
+}
+function catPaused(c, d){ return (vacationOn(d) && !!c.vacPause) || (rizzoOn(d) && !!c.rizzoPause); }
 function allCats(){ return S.cfg?.categories || []; }
 function mergeTasks(){ S.tasks = {...(S.tasksRaw || {})}; }
 
@@ -1000,6 +1019,7 @@ function renderHeader(){
     h += `<span class="who">${esc(S.myName || '')} / <b>${esc(ROLE_LABEL[S.role] || 'Viewer')}</b></span>`;
     const tp = themePref(), tl = {auto:'Auto', day:'Day', night:'Night'}[tp];
     h += `<button class="btn ghost sm" data-act="theme" title="Day / Night (Auto follows sunrise and sunset)" aria-label="Theme: ${tl}. Tap to change.">${tp === 'auto' ? 'Auto · ' + (document.documentElement.dataset.theme === 'day' ? 'Day' : 'Night') : tl}</button>`;
+    if (canWrite()) { const rz = rizzoOn(); h += `<button class="btn ghost sm rz ${rz ? 'lit' : ''}" data-act="rizzo" aria-pressed="${rz}" title="Rizzo mode pauses the sections you picked in Admin › Settings">${rz ? 'Rizzo · On' : 'Rizzo · Off'}</button>`; }
     h += `<button class="btn ghost sm r" data-act="logout">Log out</button>`;
   }
   $('#topr').innerHTML = h;
@@ -1039,12 +1059,12 @@ function renderHUD(){
   const next = left.slice(0, 3).map(t => `<li style="--k:${col(t.color || t.catColor)}">${prioTag(t.id, false)}<span>${esc(t.title)}</span></li>`).join('');
   $('#hud').innerHTML = `
     <div class="stat main">
-      <div class="lbl dateline">${both('Today — ' + fmtLong(T), fmtShort(T))}${vacationOn() ? '<span class="pill vac">Vacation mode</span>' : ''}</div>
+      <div class="lbl dateline">${both('Today — ' + fmtLong(T), fmtShort(T))}${vacationOn() ? '<span class="pill vac">Vacation mode</span>' : ''}${rizzoOn() ? '<span class="pill vac">Rizzo mode</span>' : ''}</div>
       <div class="val">${clear ? '<span class="stamp">All clear</span>' : `${doneReq}<small>of ${req.length} done</small>`}</div>
       <div class="prog"><b style="width:${pct}%"></b></div>
       ${hudRunning()}
       ${todoLine()}
-      <div class="foot">${doneOpt ? `+${doneOpt} extra${doneOpt===1?'':'s'} · ` : ''}${vacationOn() ? (clear ? 'All set. Enjoy the break.' : 'Just the basics while you’re on break.') : (clear ? 'That’s the lot.' : req.length ? 'One thing at a time.' : 'Nothing scheduled today.')}</div>
+      <div class="foot">${doneOpt ? `+${doneOpt} extra${doneOpt===1?'':'s'} · ` : ''}${vacationOn() ? (clear ? 'All set. Enjoy the break.' : 'Just the basics while you’re on break.') : rizzoOn() ? (clear ? 'All set. Enjoy Rizzo’s.' : 'Just what travels with you.') : (clear ? 'That’s the lot.' : req.length ? 'One thing at a time.' : 'Nothing scheduled today.')}</div>
     </div>
     <div class="stat next">
       <div class="lbl">Up next</div>
@@ -1423,6 +1443,7 @@ function adSettings(){
   </div><p class="hint">Title words alternate a heavy headline face and a typewriter italic, in the case you type. Apostrophes and full stops print in rust. Checkmarks reset at midnight on each device's own clock.</p></div></div>
   ${sunPanel()}
   ${vacationPanel()}
+  ${rizzoPanel()}
   <div class="panel" style="--k:var(--c-blue)"><div class="in"><h4 class="mk">Backup</h4>
     <p class="hint" style="margin:0 0 10px">The server also keeps a daily copy in its backups folder.</p>
     <a class="btn ghost sm" href="/api/export" download>Download backup (.json)</a></div></div>
@@ -1461,6 +1482,15 @@ function vacationPanel(){
     <div class="section-t" style="margin-top:16px">Pause these sections</div>
     <div class="inline" style="gap:16px">${cs.map(c => `<label class="ck"><input type="checkbox" data-vacpause="${esc(c.id)}" ${c.vacPause?'checked':''}> <span style="padding-bottom:2px;border-bottom:5px solid ${col(c.color)}">${esc(c.name)}</span></label>`).join('')}</div>
     <p class="hint">Paused sections disappear from the checklist and don't count toward the day while vacation mode is on. Unticked sections stay as normal. Leave "Ends after" blank to keep it on until you switch it off.</p>
+  </div></div>`;
+}
+function rizzoPanel(){
+  const on = rizzoOn(), cs = cats();
+  return `<div class="panel"><div class="in"><h4 class="mk">Rizzo mode ${on ? '<span class="pill vac">On</span>' : ''}</h4>
+    <div class="inline" style="gap:18px"><label class="ck" style="font-size:12px"><input type="checkbox" data-rizzo="on" ${on?'checked':''}> Rizzo mode on</label></div>
+    <div class="section-t" style="margin-top:16px">Pause these sections</div>
+    <div class="inline" style="gap:16px">${cs.map(c => `<label class="ck"><input type="checkbox" data-rizzopause="${esc(c.id)}" ${c.rizzoPause?'checked':''}> <span style="padding-bottom:2px;border-bottom:5px solid ${col(c.color)}">${esc(c.name)}</span></label>`).join('')}</div>
+    <p class="hint">For time at Rizzo’s: not a holiday, but home routines are on hold. No end date: switch it on and off with the <b>Rizzo</b> button in the header. Paused sections drop off the checklist and don’t count toward the day; everything else carries on. Switching it off puts today back to normal.</p>
   </div></div>`;
 }
 let accounts = null, accountsLoading = false;
@@ -1507,6 +1537,7 @@ document.addEventListener('click', async e => {
     case 'tlogdel': if (canWrite() && await confirmBox({title:'Delete time entry?', body:'This removes it from History and Trends.', ok:'Delete', danger:true})) delLog(b.dataset.d, id); return;
     case 'prio': if (!canWrite()) return; setPrio(id, PRIO_CYCLE[prioOf(id)]); return;
     case 'theme': cycleTheme(); break;
+    case 'rizzo': setRizzo(!rizzo().on); return;
     case 'geo-clear': if (canWrite()) setGeo(null); return;
     case 'geo-here':
       if (!canWrite()) return;
@@ -1603,6 +1634,11 @@ function onField(e){
       v.until = t.value || '';
     }
     patch('config/main', {vacation: v}, 0); setTimeout(schedule, 50); return;
+  }
+  if (t.dataset.rizzo) { setRizzo(t.checked); return; }
+  if (t.dataset.rizzopause) {
+    patch('config/main', {categories: cats().map(c => c.id === t.dataset.rizzopause ? {...c, rizzoPause: t.checked} : c)}, 0);
+    setTimeout(schedule, 50); return;
   }
   if (t.dataset.vacpause) {
     patch('config/main', {categories: cats().map(c => c.id === t.dataset.vacpause ? {...c, vacPause: t.checked} : c)}, 0);
