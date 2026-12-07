@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- RA.d Daily v1.8.2 (based on Daily Checklist v2.4.5) -->
+<!-- RA.d Daily v1.8.4 (based on Daily Checklist v2.4.5) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -47,7 +47,7 @@ window.RD_THEME();
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-regular.woff2?v=1.7.6') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-italic.woff2?v=1.7.6') format('woff2');font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-medium.woff2?v=1.7.6') format('woff2');font-weight:500;font-style:normal;font-display:swap}
-/* ===== RA.d Daily v1.8.2 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
+/* ===== RA.d Daily v1.8.4 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
 :root{
   color-scheme:dark;
   --f:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;            /* body + italics */
@@ -123,6 +123,7 @@ a{color:var(--t-blue)}
 @media (max-width:560px){.brand .sub{font-size:13px;letter-spacing:.1em}}
 .mast-v{position:absolute;right:0;top:40px;writing-mode:vertical-rl;font-family:var(--fm);font-weight:200;font-stretch:75%;font-size:12px;letter-spacing:.16em;white-space:nowrap;color:var(--dim)}
 .topr{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+@media (max-width:480px){.topr{gap:5px}.topr .btn.sm{padding:6px 7px;letter-spacing:.08em}.topr .who{letter-spacing:.08em;padding:6px 1px}}
 .who{font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:6px 2px;color:var(--dim)}
 .who b{font-weight:500;color:var(--ink)}
 
@@ -189,6 +190,14 @@ a{color:var(--t-blue)}
 .colh .ct{font-family:var(--fm);font-weight:200;font-stretch:75%;font-size:34px;line-height:.8;letter-spacing:-.04em;white-space:nowrap}
 .colh .ct small{font-size:.55em;color:var(--dim)}
 .col.paused .colh h3,.col.paused .card{opacity:.45}
+.colh[data-act=colx]{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.colh[data-act=colx]:focus-visible{outline:2px solid var(--rust);outline-offset:4px}
+.colh h3{display:flex;align-items:center;gap:8px}
+.colh .chev{flex:none;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid currentColor;transition:transform .18s ease;opacity:.7}
+.col.shut .colh .chev{transform:rotate(-90deg)}
+.col.shut .colh{margin-bottom:0}
+.list[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.colh .chev{transition:none}}
 .col.paused .colh::after{background:var(--line)}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;min-height:40px}
 .empty{padding:16px 0;font-family:var(--fx);font-weight:300;font-style:italic;font-size:13px;color:var(--dim);border-bottom:1px solid var(--line)}
@@ -563,8 +572,8 @@ window.claude = {use: async name => {
 <script>
 (() => {
 'use strict';
-/* RA.d Daily — v1.8.2 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
-const VERSION = '1.8.2';
+/* RA.d Daily — v1.8.4 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
+const VERSION = '1.8.4';
 
 /* ---------- constants ---------- */
 const COLORS = ['ink','news','grey','char','halftone','hatch','outline','rust'];   /* tones & print textures; values live in the CSS (--c-*, --on-*, --b-*) */
@@ -1211,6 +1220,21 @@ function toggleQuick(force){
   if (open) setTimeout(() => $('#qa-t')?.focus(), 30);
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && qaOpen && $('#quick')?.contains(document.activeElement) && $('#modal').hidden) { toggleQuick(false); } });
+/* sections fold away when you tap their header; remembered per device */
+const collapsed = new Set((() => { try { return JSON.parse(localStorage.getItem('rd_collapsed') || '[]'); } catch(_) { return []; } })());
+function toggleSection(id){
+  collapsed.has(id) ? collapsed.delete(id) : collapsed.add(id);
+  try { localStorage.setItem('rd_collapsed', JSON.stringify([...collapsed])); } catch(_) {}
+  const hd = document.querySelector(`.colh[data-v="${CSS.escape(id)}"]`), ul = document.getElementById('ls-' + id), shut = collapsed.has(id);
+  if (hd && ul) {   // flip in place so focus and scroll position stay put
+    ul.hidden = shut; hd.setAttribute('aria-expanded', String(!shut)); hd.closest('.col')?.classList.toggle('shut', shut);
+    hd.title = (shut ? 'Show ' : 'Hide ') + (hd.querySelector('h3')?.textContent || '');
+  } else schedule();
+}
+document.addEventListener('keydown', e => {
+  const hd = e.target.closest?.('.colh[data-act=colx]');
+  if (hd && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggleSection(hd.dataset.v); }
+});
 function renderOps(){
   const T = today();
   const anyOneoff = Object.values(S.tasks).some(t => isOneoff(t) && !t.archived);
@@ -1236,9 +1260,10 @@ function renderOps(){
     const doneN = list.filter(isDone).length;                                   // every card shown, one-offs included
     const openN = list.filter(t => isOneoff(t) ? !t.done : scheduledOn(t, T) && !isDone(t)).length;
     const countHTML = todoSection(c) ? `${openN}<small> open</small>` : `${doneN}<small>/${list.length}</small>`;
-    h += `<div class="col ${txClass(c.color)} ${paused?'paused':''}" style="--k:${col(c.color)};--kb:${bgOf(c.color)};--catk:${col(c.color)};--onk:${onCol(c.color)};--catonk:${onCol(c.color)}"><div class="in">
-      <div class="colh"><h3>${esc(c.name)}</h3><span class="ct">${paused ? '<span class="pill vac">Paused</span>' : countHTML}</span></div>
-      <ul class="list" data-cat="${esc(c.id)}">${list.map(t => cardHTML(t, T)).join('') || '<li class="empty">Nothing here</li>'}</ul>
+    const shut = collapsed.has(c.id);
+    h += `<div class="col ${txClass(c.color)} ${paused?'paused':''} ${shut?'shut':''}" style="--k:${col(c.color)};--kb:${bgOf(c.color)};--catk:${col(c.color)};--onk:${onCol(c.color)};--catonk:${onCol(c.color)}"><div class="in">
+      <div class="colh" data-act="colx" data-v="${esc(c.id)}" role="button" tabindex="0" aria-expanded="${!shut}" aria-controls="ls-${esc(c.id)}" title="${shut ? 'Show' : 'Hide'} ${esc(c.name)}"><h3><span class="chev" aria-hidden="true"></span>${esc(c.name)}</h3><span class="ct">${paused ? '<span class="pill vac">Paused</span>' : countHTML}</span></div>
+      <ul class="list" id="ls-${esc(c.id)}" data-cat="${esc(c.id)}"${shut ? ' hidden' : ''}>${list.map(t => cardHTML(t, T)).join('') || '<li class="empty">Nothing here</li>'}</ul>
     </div></div>`;
   }
   h += '</div>';
@@ -1521,6 +1546,7 @@ function adCrew(){
 /* ---------- events ---------- */
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
+  if (b.dataset.act === 'colx') { toggleSection(b.dataset.v); return; }
   const a = b.dataset.act, id = b.dataset.id, v = b.dataset.v;
   const T = today();
   switch (a) {
