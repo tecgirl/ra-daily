@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- RA.d Daily v1.8.4 (based on Daily Checklist v2.4.5) -->
+<!-- RA.d Daily v1.8.5 (based on Daily Checklist v2.4.5) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -47,7 +47,7 @@ window.RD_THEME();
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-regular.woff2?v=1.7.6') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-italic.woff2?v=1.7.6') format('woff2');font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-medium.woff2?v=1.7.6') format('woff2');font-weight:500;font-style:normal;font-display:swap}
-/* ===== RA.d Daily v1.8.4 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
+/* ===== RA.d Daily v1.8.5 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
 :root{
   color-scheme:dark;
   --f:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;            /* body + italics */
@@ -572,8 +572,8 @@ window.claude = {use: async name => {
 <script>
 (() => {
 'use strict';
-/* RA.d Daily — v1.8.4 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
-const VERSION = '1.8.4';
+/* RA.d Daily — v1.8.5 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
+const VERSION = '1.8.5';
 
 /* ---------- constants ---------- */
 const COLORS = ['ink','news','grey','char','halftone','hatch','outline','rust'];   /* tones & print textures; values live in the CSS (--c-*, --on-*, --b-*) */
@@ -1001,6 +1001,7 @@ function kernWord(w, face){
     return (cls || st) ? `<span${cls ? ` class="${cls}"` : ''}${st}>${esc(c)}</span>` : esc(c);
   }).join('');
 }
+function isoWeek(d){ const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const wd = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - wd); return Math.ceil(((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7); }
 function renderHeader(){
   const pre = window.RD_MAST || {};
   if (S.cfg) {   // remember the live masthead + location so the next splash (and Auto theme) match before data loads
@@ -1017,7 +1018,7 @@ function renderHeader(){
   $('#subtitle').textContent = (S.cfg ? S.cfg.subtitle : pre.subtitle) ?? 'Today, in print.';
   document.title = t;
   const T = today(), d = parseD(T);
-  $('#issue').textContent = `Vol. ${String(d.getFullYear()).slice(2)} — No. ${dayOfYear(T)}`;
+  $('#issue').textContent = `Vol. ${isoWeek(d)} — No. ${dayOfYear(T)}`;   // Vol. = week of the year (ISO, Monday start), No. = day of the year
   $('#vdate').textContent = d.toLocaleDateString(undefined, {weekday:'long', day:'numeric', month:'short'}).toLowerCase();
   $('#bgnum').textContent = d.getDate();
   const online = S.db && !S.err && !S.stale;
