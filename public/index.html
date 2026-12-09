@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- RA.d Daily v1.8.5 (based on Daily Checklist v2.4.5) -->
+<!-- RA.d Daily v1.8.6 (based on Daily Checklist v2.4.5) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -47,7 +47,7 @@ window.RD_THEME();
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-regular.woff2?v=1.7.6') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-italic.woff2?v=1.7.6') format('woff2');font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-medium.woff2?v=1.7.6') format('woff2');font-weight:500;font-style:normal;font-display:swap}
-/* ===== RA.d Daily v1.8.5 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
+/* ===== RA.d Daily v1.8.6 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
 :root{
   color-scheme:dark;
   --f:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;            /* body + italics */
@@ -572,8 +572,8 @@ window.claude = {use: async name => {
 <script>
 (() => {
 'use strict';
-/* RA.d Daily — v1.8.5 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
-const VERSION = '1.8.5';
+/* RA.d Daily — v1.8.6 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
+const VERSION = '1.8.6';
 
 /* ---------- constants ---------- */
 const COLORS = ['ink','news','grey','char','halftone','hatch','outline','rust'];   /* tones & print textures; values live in the CSS (--c-*, --on-*, --b-*) */
@@ -633,6 +633,9 @@ window.addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitLabels());
 const fmtShort = k => parseD(k).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
 function isAdmin(){ return S.role === 'owner'; }   // the only account that can change things
+/* copy that talks to the owner ("your") reads oddly to a viewer: they get third person ("her") instead */
+const VIEWER_PRONOUN = {she:'she', her:'her', Her:'Her', shes:'she’s'};
+function vw(owner, viewer){ return isAdmin() ? owner : viewer; }
 const realAdmin = isAdmin, isOwner = isAdmin;
 
 /* ---------- toasts & modals ---------- */
@@ -1074,7 +1077,7 @@ function renderHUD(){
       <div class="prog"><b style="width:${pct}%"></b></div>
       ${hudRunning()}
       ${todoLine()}
-      <div class="foot">${doneOpt ? `+${doneOpt} extra${doneOpt===1?'':'s'} · ` : ''}${vacationOn() ? (clear ? 'All set. Enjoy the break.' : 'Just the basics while you’re on break.') : rizzoOn() ? (clear ? 'All set. Enjoy being away.' : 'Just what travels with you.') : (clear ? 'That’s the lot.' : req.length ? 'One thing at a time.' : 'Nothing scheduled today.')}</div>
+      <div class="foot">${doneOpt ? `+${doneOpt} extra${doneOpt===1?'':'s'} · ` : ''}${vacationOn() ? (clear ? vw('All set. Enjoy the break.', `All set while ${VIEWER_PRONOUN.shes} on break.`) : vw('Just the basics while you’re on break.', `Just the basics while ${VIEWER_PRONOUN.shes} on break.`)) : rizzoOn() ? (clear ? vw('All set. Enjoy being away.', `All set while ${VIEWER_PRONOUN.shes} away.`) : vw('Just what travels with you.', `Just what travels with ${VIEWER_PRONOUN.her}.`)) : (clear ? 'That’s the lot.' : req.length ? 'One thing at a time.' : 'Nothing scheduled today.')}</div>
     </div>
     <div class="stat next">
       <div class="lbl">Up next</div>
@@ -1242,8 +1245,8 @@ function renderOps(){
   if (doneView && !anyOneoff) doneView = false;
   let h = `<div class="bar"><div class="inline">
       <div class="seg"><button class="${!showAll&&!doneView?'on':''}" data-act="showall" data-v="0">Today</button><button class="${showAll&&!doneView?'on':''}" data-act="showall" data-v="1">All</button>${anyOneoff ? `<button class="${doneView?'on':''}" data-act="showall" data-v="2">Done</button>` : ''}</div>
-      <div class="seg"><button class="${sortMode==='mine'?'on':''}" data-act="sort" data-v="mine">My order</button><button class="${sortMode==='prio'?'on':''}" data-act="sort" data-v="prio">Priority</button></div></div>
-    <span class="dim mono-lbl" style="flex:1 1 200px;min-width:0">${doneView ? both('Checked one-offs · restore anything checked by mistake', 'Checked one-offs') : sortMode==='mine' ? both('Drag cards to rank · tap a tag to change priority', 'Drag to rank · tap tag for priority') : both('Sorted by priority · switch to My order to drag', 'Sorted by priority')}</span></div><div class="board">`;
+      <div class="seg"><button class="${sortMode==='mine'?'on':''}" data-act="sort" data-v="mine">${vw('My order', VIEWER_PRONOUN.Her + ' order')}</button><button class="${sortMode==='prio'?'on':''}" data-act="sort" data-v="prio">Priority</button></div></div>
+    <span class="dim mono-lbl" style="flex:1 1 200px;min-width:0">${!isAdmin() ? (doneView ? 'Checked one-offs' : sortMode==='mine' ? `In the order ${VIEWER_PRONOUN.she} set` : 'Sorted by priority') : doneView ? both('Checked one-offs · restore anything checked by mistake', 'Checked one-offs') : sortMode==='mine' ? both('Drag cards to rank · tap a tag to change priority', 'Drag to rank · tap tag for priority') : both('Sorted by priority · switch to My order to drag', 'Sorted by priority')}</span></div><div class="board">`;
   if (doneView) return renderDone(h.replace('<div class="board">', ''));
   let shown = 0;
   for (const c of allCats()) {
@@ -1333,9 +1336,9 @@ function renderTrends(){
   const slotTot = D.slots.reduce((a,b) => a + b, 0), topSlot = slotTot ? D.slots.indexOf(Math.max(...D.slots)) : -1;
   const secs = D.secs.filter(s => s.e).map(s => ({...s, p:pct(s.d, s.e)})).sort((a,b) => b.p - a.p);
   const notes = [];
-  if (best) notes.push(`<b>${DOWL[best.i]}s</b> are your strongest day — ${best.p}% of the list on average.`);
+  if (best) notes.push(`<b>${DOWL[best.i]}s</b> are ${vw('your', VIEWER_PRONOUN.her)} strongest day — ${best.p}% of the list on average.`);
   if (topSlot >= 0) notes.push(`Most things get checked off in the <b>${SLOTS[topSlot][0].toLowerCase()}</b>.`);
-  if (secs[0]) notes.push(`<b>${esc(secs[0].name)}</b> is your most consistent section.`);
+  if (secs[0]) notes.push(`<b>${esc(secs[0].name)}</b> is ${vw('your', VIEWER_PRONOUN.her)} most consistent section.`);
   if (D.allClear) notes.push(`<b>${D.allClear}</b> all-clear day${D.allClear===1?'':'s'} in this stretch.`);
   if (D.extras) notes.push(`<b>${D.extras}</b> optional thing${D.extras===1?'':'s'} done on top of the list.`);
   let h = seg + `<div class="tr-grid">
