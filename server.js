@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* RA.d Daily v1.8.6 — self-hosted server (based on Daily Checklist v2.4.5). Zero dependencies (Node 18+).
+/* RA.d Daily v1.9.1 — self-hosted server (based on Daily Checklist v2.4.5). Zero dependencies (Node 18+).
  *   node server.js                         start the server
  *   node server.js reset-password <name> <new-password>
  */
@@ -11,7 +11,7 @@ const crypto = require('crypto');
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
-// Prefer a durable private-storage mount when the host provides one (e.g. Airo's /private), so data survives redeploys.
+// Prefer a durable private-storage mount when the host provides one (/private), so data survives redeploys.
 const DATA = process.env.DATA_DIR || (fs.existsSync('/private') ? '/private' : path.join(__dirname, 'data'));
 const PUB = path.join(__dirname, 'public');
 const SESSION_DAYS = Number(process.env.SESSION_DAYS) || 60;
@@ -325,4 +325,4 @@ const server = http.createServer(async (req, res) => {
 backup(); setInterval(backup, 6 * 3600e3);
 const shutdown = () => { try { if (dbTimer) flushDb(); } catch { } process.exit(0); };
 process.on('SIGINT', shutdown); process.on('SIGTERM', shutdown);
-server.listen(PORT, HOST, () => console.log(`RA.d Daily v1.8.6 running on http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}  (data: ${DATA})`));
+server.listen(PORT, HOST, () => console.log(`RA.d Daily v1.9.1 running on http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}  (data: ${DATA})`));

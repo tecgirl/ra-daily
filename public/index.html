@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- RA.d Daily v1.8.6 (based on Daily Checklist v2.4.5) -->
+<!-- RA.d Daily v1.9.1 (based on Daily Checklist v2.4.5) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Robin’s Daily</title>
+<title>RA.d Daily</title>
 <meta name="theme-color" content="#d9d4c7">
 <meta name="color-scheme" content="light dark">
 <!--RD_MAST-->
@@ -13,7 +13,7 @@
    The server prints the saved masthead + location into the page (RD_MAST), so the splash matches the live app from the first frame. */
 (function(){var M={};try{M=JSON.parse(localStorage.getItem('rd_mast')||'{}')||{};}catch(_){}
 var S=window.RD_MAST||{};window.RD_MAST={title:S.title||M.title||'',subtitle:S.subtitle!=null?S.subtitle:(M.subtitle!=null?M.subtitle:null),geo:S.geo||M.geo||null};})();
-window.RD_GEO_DEFAULT={lat:37.934,lon:-122.535,place:'Larkspur, CA'};
+window.RD_GEO_DEFAULT=null;   /* no built-in location: Auto uses 7am–7pm until one is set in Admin › Settings */
 window.RD_SUN=function(day,lat,lon){var r=Math.PI/180,D=864e5,J2=2451545,e=r*23.4397,J0=.0009,
 d=new Date(day.getFullYear(),day.getMonth(),day.getDate(),12)/D-.5+2440588-J2,lw=r*-lon,ph=r*lat,n=Math.round(d-J0-lw/(2*Math.PI)),
 tr=function(Ht){return J0+(Ht+lw)/(2*Math.PI)+n;},ds=tr(0),M=r*(357.5291+.98560028*ds),
@@ -22,7 +22,7 @@ jn=J2+ds+.0053*Math.sin(M)-.0069*Math.sin(2*L),c=(Math.sin(-.833*r)-Math.sin(ph)
 if(!(c>=-1&&c<=1))return null;var js=J2+tr(Math.acos(c))+.0053*Math.sin(M)-.0069*Math.sin(2*L),f=function(j){return new Date((j+.5-2440588)*D);};
 return{rise:f(jn-(js-jn)),set:f(js)};};
 window.RD_THEME=function(){var p='auto';try{p=localStorage.getItem('rd_theme')||'auto';}catch(_){}
-var now=new Date(),g=window.RD_GEO||window.RD_MAST.geo||window.RD_GEO_DEFAULT,s=null;try{s=window.RD_SUN(now,+g.lat,+g.lon);}catch(_){}
+var now=new Date(),g=window.RD_GEO||window.RD_MAST.geo||window.RD_GEO_DEFAULT,s=null;try{if(g)s=window.RD_SUN(now,+g.lat,+g.lon);}catch(_){}
 var h=now.getHours(),day=s?(now>=s.rise&&now<s.set):(h>=7&&h<19),t=p==='day'||p==='night'?p:(day?'day':'night');
 document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='day'?'#d9d4c7':'#0f0f0e';return p;};
 window.RD_THEME();
@@ -31,7 +31,7 @@ window.RD_THEME();
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="apple-mobile-web-app-title" content="Robin’s Daily">
+<meta name="apple-mobile-web-app-title" content="RA.d Daily">
 <!-- fonts and the drag library ship with the app, so no browser privacy setting or content blocker can strip them -->
 <link rel="preload" href="/fonts/chivo-mono-900.woff2?v=1.7.6" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/courier-prime-italic.woff2?v=1.7.6" as="font" type="font/woff2" crossorigin>
@@ -47,7 +47,7 @@ window.RD_THEME();
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-regular.woff2?v=1.7.6') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-italic.woff2?v=1.7.6') format('woff2');font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:'DM Mono';src:url('/fonts/dm-mono-medium.woff2?v=1.7.6') format('woff2');font-weight:500;font-style:normal;font-display:swap}
-/* ===== RA.d Daily v1.8.6 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
+/* ===== RA.d Daily v1.9.1 — after the darker 90s Ray Gun spreads: editorial hairlines, big type contrast, newsprint tones, grain. Dark only, all monospace. ===== */
 :root{
   color-scheme:dark;
   --f:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;            /* body + italics */
@@ -349,6 +349,7 @@ input[type=checkbox]{accent-color:var(--ink);width:15px;height:15px}
 /* ---------- banners, modal, toasts ---------- */
 .banner{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:10px 0;margin:10px 0;font-size:12.5px}
 .banner.err{border-top-color:var(--rust)}
+.colophon{margin:48px 0 8px;padding-top:10px;border-top:1px solid var(--line);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
 .boot{padding:60px 20px;text-align:center;font-family:var(--fx);font-weight:300;font-style:italic;font-size:16px;line-height:1.4;color:var(--dim)}
 .boot b{font-family:var(--fr);font-weight:600;font-style:normal;font-size:.8em;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
 #modal{position:fixed;inset:0;background:var(--veil);display:grid;place-items:center;z-index:300;padding:20px}
@@ -439,6 +440,7 @@ input[type=checkbox]{accent-color:var(--ink);width:15px;height:15px}
   <nav class="tabs" id="tabs"></nav>
   <section id="quick" hidden></section>
   <main id="view"><div class="boot">Setting <b>type</b>…</div></main>
+  <footer class="colophon" id="colophon"></footer>
 </div>
 <div id="modal" hidden></div>
 <div id="toasts"></div>
@@ -572,8 +574,9 @@ window.claude = {use: async name => {
 <script>
 (() => {
 'use strict';
-/* RA.d Daily — v1.8.6 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
-const VERSION = '1.8.6';
+/* RA.d Daily — v1.9.1 (based on Daily Checklist v2.4.5; Admin + Viewers, Ray Gun newsprint styling, dark Day/Night themes) */
+const VERSION = '1.9.1';
+{ const f = document.getElementById('colophon'); if (f) f.textContent = 'Version ' + VERSION; }
 
 /* ---------- constants ---------- */
 const COLORS = ['ink','news','grey','char','halftone','hatch','outline','rust'];   /* tones & print textures; values live in the CSS (--c-*, --on-*, --b-*) */
@@ -762,25 +765,26 @@ function closeVacation(v){
   if (end >= v.since) v.history = [...(v.history || []), {from:v.since, to:end}].slice(-50);
   return v;
 }
-/* Rizzo mode: a plain on/off switch in the header (no end date) for days away from home that aren't a holiday.
+/* Away mode: a plain on/off switch in the header (no end date) for days away from home that aren't a holiday.
    It pauses its own set of sections; like vacation, switching it off makes today a normal day again. */
-function rizzo(){ const v = cfgVal('rizzo'); return v && typeof v === 'object' ? v : {on:false}; }
-function rizzoOn(d){
-  const v = rizzo(); d = d || today();
+function away(){ const v = cfgVal('away') ?? cfgVal('rizzo'); return v && typeof v === 'object' ? v : {on:false}; }   // 'rizzo' = name used by v1.8.0–1.8.7
+function awayPause(c){ return !!(c.awayPause ?? c.rizzoPause); }
+function awayOn(d){
+  const v = away(); d = d || today();
   if (v.on && (!v.since || d >= v.since)) return true;
   return d < today() && (v.history || []).some(p => d >= p.from && d <= p.to);
 }
-function setRizzo(on){
+function setAway(on){
   if (!canWrite()) return;
-  const v = {...rizzo()}, T = today();
+  const v = {...away()}, T = today();
   if (on === v.on) return;
   if (on) { v.on = true; v.since = T; }
   else { if (v.since) { const end = addDays(T, -1); if (end >= v.since) v.history = [...(v.history || []), {from:v.since, to:end}].slice(-100); } v.on = false; v.since = ''; }
-  patch('config/main', {rizzo: v}, 0); setTimeout(schedule, 50);
-  const n = cats().filter(c => c.rizzoPause).length;
+  patch('config/main', {away: v, rizzo: null}, 0); setTimeout(schedule, 50);
+  const n = cats().filter(awayPause).length;
   toast(on ? (n ? `Away mode on: ${n} section${n === 1 ? '' : 's'} paused.` : 'Away mode on. Pick which sections to pause in Admin › Settings.') : 'Away mode off. Everything is back on the list.', 'ok');
 }
-function catPaused(c, d){ return (vacationOn(d) && !!c.vacPause) || (rizzoOn(d) && !!c.rizzoPause); }
+function catPaused(c, d){ return (vacationOn(d) && !!c.vacPause) || (awayOn(d) && awayPause(c)); }
 function allCats(){ return S.cfg?.categories || []; }
 function mergeTasks(){ S.tasks = {...(S.tasksRaw || {})}; }
 
@@ -1032,7 +1036,7 @@ function renderHeader(){
     h += `<span class="who">${esc(S.myName || '')} / <b>${esc(ROLE_LABEL[S.role] || 'Viewer')}</b></span>`;
     const tp = themePref(), tl = {auto:'Auto', day:'Day', night:'Night'}[tp];
     h += `<button class="btn ghost sm" data-act="theme" title="Day / Night (Auto follows sunrise and sunset)" aria-label="Theme: ${tl}. Tap to change.">${tp === 'auto' ? 'Auto · ' + (document.documentElement.dataset.theme === 'day' ? 'Day' : 'Night') : tl}</button>`;
-    if (canWrite()) { const rz = rizzoOn(); h += `<button class="btn ghost sm rz ${rz ? 'lit' : ''}" data-act="rizzo" aria-pressed="${rz}" aria-label="Away mode ${rz ? 'on' : 'off'}" title="Away mode ${rz ? 'on' : 'off'}: pauses the sections picked in Admin › Settings">Away</button>`; }
+    if (canWrite()) { const aw = awayOn(); h += `<button class="btn ghost sm aw ${aw ? 'lit' : ''}" data-act="away" aria-pressed="${aw}" aria-label="Away mode ${aw ? 'on' : 'off'}" title="Away mode ${aw ? 'on' : 'off'}: pauses the sections picked in Admin › Settings">Away</button>`; }
     h += `<button class="btn ghost sm r" data-act="logout">Log out</button>`;
   }
   $('#topr').innerHTML = h;
@@ -1072,12 +1076,12 @@ function renderHUD(){
   const next = left.slice(0, 3).map(t => `<li style="--k:${col(t.color || t.catColor)}">${prioTag(t.id, false)}<span>${esc(t.title)}</span></li>`).join('');
   $('#hud').innerHTML = `
     <div class="stat main">
-      <div class="lbl dateline">${both('Today — ' + fmtLong(T), fmtShort(T))}${vacationOn() ? '<span class="pill vac">Vacation mode</span>' : ''}${rizzoOn() ? '<span class="pill vac">Away mode</span>' : ''}</div>
+      <div class="lbl dateline">${both('Today — ' + fmtLong(T), fmtShort(T))}${vacationOn() ? '<span class="pill vac">Vacation mode</span>' : ''}${awayOn() ? '<span class="pill vac">Away mode</span>' : ''}</div>
       <div class="val">${clear ? '<span class="stamp">All clear</span>' : `${doneReq}<small>of ${req.length} done</small>`}</div>
       <div class="prog"><b style="width:${pct}%"></b></div>
       ${hudRunning()}
       ${todoLine()}
-      <div class="foot">${doneOpt ? `+${doneOpt} extra${doneOpt===1?'':'s'} · ` : ''}${vacationOn() ? (clear ? vw('All set. Enjoy the break.', `All set while ${VIEWER_PRONOUN.shes} on break.`) : vw('Just the basics while you’re on break.', `Just the basics while ${VIEWER_PRONOUN.shes} on break.`)) : rizzoOn() ? (clear ? vw('All set. Enjoy being away.', `All set while ${VIEWER_PRONOUN.shes} away.`) : vw('Just what travels with you.', `Just what travels with ${VIEWER_PRONOUN.her}.`)) : (clear ? 'That’s the lot.' : req.length ? 'One thing at a time.' : 'Nothing scheduled today.')}</div>
+      <div class="foot">${doneOpt ? `+${doneOpt} extra${doneOpt===1?'':'s'} · ` : ''}${vacationOn() ? (clear ? vw('All set. Enjoy the break.', `All set while ${VIEWER_PRONOUN.shes} on break.`) : vw('Just the basics while you’re on break.', `Just the basics while ${VIEWER_PRONOUN.shes} on break.`)) : awayOn() ? (clear ? vw('All set. Enjoy being away.', `All set while ${VIEWER_PRONOUN.shes} away.`) : vw('Just what travels with you.', `Just what travels with ${VIEWER_PRONOUN.her}.`)) : (clear ? 'That’s the lot.' : req.length ? 'One thing at a time.' : 'Nothing scheduled today.')}</div>
     </div>
     <div class="stat next">
       <div class="lbl">Up next</div>
@@ -1472,7 +1476,7 @@ function adSettings(){
   </div><p class="hint">Title words alternate a heavy headline face and a typewriter italic, in the case you type. Apostrophes and full stops print in rust. Checkmarks reset at midnight on each device's own clock.</p></div></div>
   ${sunPanel()}
   ${vacationPanel()}
-  ${rizzoPanel()}
+  ${awayPanel()}
   <div class="panel" style="--k:var(--c-blue)"><div class="in"><h4 class="mk">Backup</h4>
     <p class="hint" style="margin:0 0 10px">The server also keeps a daily copy in its backups folder.</p>
     <a class="btn ghost sm" href="/api/export" download>Download backup (.json)</a></div></div>
@@ -1480,14 +1484,14 @@ function adSettings(){
 }
 function geoNow(){ const g = S.cfg?.geo; return g && isFinite(+g.lat) && isFinite(+g.lon) && g.lat !== '' && g.lon !== '' ? g : null; }
 function sunPanel(){
-  const g = geoNow(), use = g || window.RD_GEO_DEFAULT, s = window.RD_SUN(new Date(), +use.lat, +use.lon);
+  const g = geoNow(), s = g ? window.RD_SUN(new Date(), +g.lat, +g.lon) : null;
   const tm = d => d.toLocaleTimeString(undefined, {hour:'numeric', minute:'2-digit'});
-  const where = g ? (g.place ? esc(g.place) : `${(+g.lat).toFixed(3)}, ${(+g.lon).toFixed(3)}`) : `${esc(use.place)} (default)`;
+  const where = g ? (g.place ? esc(g.place) : `${(+g.lat).toFixed(3)}, ${(+g.lon).toFixed(3)}`) : '';
   return `<div class="panel"><div class="in"><h4 class="mk">Auto theme · sunrise &amp; sunset</h4>
-    <p class="hint" style="margin:0 0 10px">On Auto, Day starts at sunrise and Night at sunset for this location. <span class="sun-now">Today at ${where}: <b>sunrise ${s ? tm(s.rise) : '—'}</b>, <b>sunset ${s ? tm(s.set) : '—'}</b>.</span></p>
-    <div class="grid2"><label class="fld"><span>Latitude</span><input type="number" step="0.001" min="-90" max="90" data-geo="lat" value="${g ? esc(String(g.lat)) : ''}" placeholder="${use.lat}"></label>
-    <label class="fld"><span>Longitude</span><input type="number" step="0.001" min="-180" max="180" data-geo="lon" value="${g ? esc(String(g.lon)) : ''}" placeholder="${use.lon}"></label></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn ghost sm" data-act="geo-here">Use this device’s location</button>${g ? '<button class="btn ghost sm" data-act="geo-clear">Reset to default</button>' : ''}</div></div></div>`;
+    <p class="hint" style="margin:0 0 10px">On Auto, Day starts at sunrise and Night at sunset for this location. <span class="sun-now">${g ? `Today at ${where}: <b>sunrise ${s ? tm(s.rise) : '—'}</b>, <b>sunset ${s ? tm(s.set) : '—'}</b>.` : 'No location set yet, so Auto uses <b>7 AM–7 PM</b>. Add one below.'}</span></p>
+    <div class="grid2"><label class="fld"><span>Latitude</span><input type="number" step="0.001" min="-90" max="90" data-geo="lat" value="${g ? esc(String(g.lat)) : ''}" placeholder="e.g. 40.713"></label>
+    <label class="fld"><span>Longitude</span><input type="number" step="0.001" min="-180" max="180" data-geo="lon" value="${g ? esc(String(g.lon)) : ''}" placeholder="e.g. -74.006"></label></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn ghost sm" data-act="geo-here">Use this device’s location</button>${g ? '<button class="btn ghost sm" data-act="geo-clear">Clear location</button>' : ''}</div></div></div>`;
 }
 function setGeo(g){
   patch('config/main', {geo:g}, 0); window.RD_GEO = g; window.RD_THEME && window.RD_THEME(); schedule();
@@ -1513,12 +1517,12 @@ function vacationPanel(){
     <p class="hint">Paused sections disappear from the checklist and don't count toward the day while vacation mode is on. Unticked sections stay as normal. Leave "Ends after" blank to keep it on until you switch it off.</p>
   </div></div>`;
 }
-function rizzoPanel(){
-  const on = rizzoOn(), cs = cats();
+function awayPanel(){
+  const on = awayOn(), cs = cats();
   return `<div class="panel"><div class="in"><h4 class="mk">Away mode ${on ? '<span class="pill vac">On</span>' : ''}</h4>
-    <div class="inline" style="gap:18px"><label class="ck" style="font-size:12px"><input type="checkbox" data-rizzo="on" ${on?'checked':''}> Away mode on</label></div>
+    <div class="inline" style="gap:18px"><label class="ck" style="font-size:12px"><input type="checkbox" data-away="on" ${on?'checked':''}> Away mode on</label></div>
     <div class="section-t" style="margin-top:16px">Pause these sections</div>
-    <div class="inline" style="gap:16px">${cs.map(c => `<label class="ck"><input type="checkbox" data-rizzopause="${esc(c.id)}" ${c.rizzoPause?'checked':''}> <span style="padding-bottom:2px;border-bottom:5px solid ${col(c.color)}">${esc(c.name)}</span></label>`).join('')}</div>
+    <div class="inline" style="gap:16px">${cs.map(c => `<label class="ck"><input type="checkbox" data-awaypause="${esc(c.id)}" ${awayPause(c)?'checked':''}> <span style="padding-bottom:2px;border-bottom:5px solid ${col(c.color)}">${esc(c.name)}</span></label>`).join('')}</div>
     <p class="hint">For time away from home that isn’t a holiday: home routines are on hold, everything else carries on. No end date: switch it on and off with the <b>Away</b> button in the header. Paused sections drop off the checklist and don’t count toward the day; everything else carries on. Switching it off puts today back to normal.</p>
   </div></div>`;
 }
@@ -1567,7 +1571,7 @@ document.addEventListener('click', async e => {
     case 'tlogdel': if (canWrite() && await confirmBox({title:'Delete time entry?', body:'This removes it from History and Trends.', ok:'Delete', danger:true})) delLog(b.dataset.d, id); return;
     case 'prio': if (!canWrite()) return; setPrio(id, PRIO_CYCLE[prioOf(id)]); return;
     case 'theme': cycleTheme(); break;
-    case 'rizzo': setRizzo(!rizzo().on); return;
+    case 'away': setAway(!away().on); return;
     case 'geo-clear': if (canWrite()) setGeo(null); return;
     case 'geo-here':
       if (!canWrite()) return;
@@ -1665,9 +1669,9 @@ function onField(e){
     }
     patch('config/main', {vacation: v}, 0); setTimeout(schedule, 50); return;
   }
-  if (t.dataset.rizzo) { setRizzo(t.checked); return; }
-  if (t.dataset.rizzopause) {
-    patch('config/main', {categories: cats().map(c => c.id === t.dataset.rizzopause ? {...c, rizzoPause: t.checked} : c)}, 0);
+  if (t.dataset.away) { setAway(t.checked); return; }
+  if (t.dataset.awaypause) {
+    patch('config/main', {categories: cats().map(c => { const { rizzoPause, ...rest } = c; return {...rest, awayPause: c.id === t.dataset.awaypause ? t.checked : awayPause(c)}; })}, 0);
     setTimeout(schedule, 50); return;
   }
   if (t.dataset.vacpause) {
@@ -1688,9 +1692,10 @@ function onField(e){
   if (t.dataset.geo) {
     // read both boxes together (an empty box falls back to what's saved, then the default)
     const box = k => { const el = document.querySelector(`[data-geo=${k}]`), v = (el?.value || '').trim(); return v === '' ? NaN : +v; };
-    const base = geoNow() || window.RD_GEO_DEFAULT;
+    const base = geoNow();
     let lat = box('lat'), lon = box('lon');
-    if (!isFinite(lat)) lat = +base.lat; if (!isFinite(lon)) lon = +base.lon;
+    if (!isFinite(lat) && base) lat = +base.lat; if (!isFinite(lon) && base) lon = +base.lon;
+    if (!isFinite(lat) || !isFinite(lon)) return;   // wait until both boxes have a number
     if (Math.abs(lat) > 90 || Math.abs(lon) > 180) return;
     const cur = {lat, lon, place:''};
     patch('config/main', {geo:cur}, 600); window.RD_GEO = cur; window.RD_THEME && window.RD_THEME();
