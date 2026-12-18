@@ -1,4 +1,4 @@
-# Robin Daily v1.9.1
+# Robin Daily v1.9.2
 
 A self-hosted daily checklist with sections, priorities (High / Med / Low), drag-to-rank, one-off to-dos, task timers, vacation and away modes, and a History tab with trends.
 
@@ -107,3 +107,7 @@ Paused sections leave the checklist and the day's count, and History remembers w
 If your host redeploys from scratch, make sure `DATA_DIR` points at storage that persists, and check that `db.json` and `users.json` are still there before each redeploy.
 
 To start over, stop the server and delete `db.json`. It re-seeds the starter sections on the next start. Accounts are kept unless you delete `users.json`.
+
+## License
+
+MIT. See [`LICENSE`](LICENSE). The bundled fonts (SIL Open Font License) and SortableJS (MIT) keep their own licences, noted in the same file.
